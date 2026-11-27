@@ -1,0 +1,229 @@
+/* Shared WCAG-oriented text contrast rules for authenticated application pages. */
+:root {
+    --accessible-cream: #f5f0e1;
+    --accessible-gold: #ead58d;
+    --accessible-card-primary: #234b36;
+    --accessible-card-secondary: #5c6e62;
+    --accessible-placeholder: #626e64;
+}
+
+:is(#dashboardApp, #profileApp, #notificationsApp, #plantInformationApp)
+    :is(input, textarea)::placeholder {
+    color: var(--accessible-placeholder) !important;
+    opacity: 1 !important;
+}
+
+/* Minimal empty content shown directly over an application green gradient. */
+.dark-app-page .no-results,
+.dark-app-page .notification-page.is-empty {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 1.5rem auto;
+    padding: clamp(1rem, 3vw, 2rem) 0 !important;
+    text-align: center;
+    color: var(--accessible-cream) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+}
+
+.dark-app-page .notification-page.is-empty {
+    gap: 0.25rem;
+}
+
+.dark-app-page .no-results p,
+.dark-app-page .notification-page.is-empty > p {
+    margin: 0.45rem 0;
+    color: rgba(245, 240, 225, 0.9) !important;
+    font-weight: 500;
+    line-height: 1.65;
+}
+
+.dark-app-page .no-results p:first-child,
+.dark-app-page .notification-page.is-empty > p:first-child {
+    color: var(--accessible-cream) !important;
+    font-size: 1.02rem;
+    font-weight: 600;
+}
+
+.dark-app-page .no-results a,
+.dark-app-page .notification-page.is-empty > p a {
+    color: var(--accessible-gold) !important;
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.dark-app-page .no-results a:hover,
+.dark-app-page .notification-page.is-empty > p a:hover {
+    color: #f2d27a !important;
+}
+
+/* Dashboard glass cards: muted content remains at least 90% cream. */
+#dashboardApp .summary-card .label,
+#dashboardApp .summary-card .task-meta,
+#dashboardApp .section-card > .task-meta,
+#dashboardApp .task-item .task-meta,
+#dashboardApp .market-card .task-meta,
+#dashboardApp .notification-item .task-meta {
+    color: rgba(245, 240, 225, 0.92) !important;
+    opacity: 1 !important;
+}
+
+/* Notification rows require an opaque readable surface over the green canvas. */
+#notificationsApp .notification-item {
+    color: var(--accessible-card-primary);
+    background: rgba(248, 244, 232, 0.94) !important;
+    border: 1px solid rgba(234, 213, 141, 0.32) !important;
+    box-shadow: 0 10px 24px rgba(6, 31, 22, 0.14) !important;
+}
+
+#notificationsApp .notification-item.unread {
+    background: #fff8ea !important;
+    border-color: rgba(212, 177, 90, 0.5) !important;
+}
+
+#notificationsApp :is(.notification-title, .notification-task .task-link) {
+    color: var(--accessible-card-primary) !important;
+}
+
+#notificationsApp :is(.notification-meta, .notification-date, .notification-task .task-date) {
+    color: var(--accessible-card-secondary) !important;
+    opacity: 1 !important;
+}
+
+/* Secondary text inside light cards uses one accessible card palette. */
+:is(#dashboardApp, #profileApp, #notificationsApp, #plantInformationApp)
+    :is(.plant-card, .gallery-card, .form-section, .security-settings-card, .modal-content)
+    :is(.plant-local, .task-count, .task-description, .gallery-card-description,
+        .gallery-note-empty, .section-desc, .input-hint, .choice-desc) {
+    color: var(--accessible-card-secondary) !important;
+    opacity: 1 !important;
+}
+
+body #sidebar :is(.brand-name, .brand-tagline, .profile-name, .profile-email, .left-footer) {
+    opacity: 1 !important;
+}
+
+/* Personalized Planting Recommendation: high-contrast generated content. */
+.planting-recommendation-page #dashboardApp {
+    --recommendation-cream: #f8f4e8;
+    --recommendation-secondary: rgba(248, 244, 232, 0.9);
+    --recommendation-supporting: rgba(248, 244, 232, 0.85);
+    --recommendation-gold: #ead58d;
+    --recommendation-glass: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(6, 31, 22, 0.68));
+}
+
+.planting-recommendation-page #dashboardApp .section-header h2 {
+    color: var(--recommendation-gold) !important;
+    font-weight: 700 !important;
+}
+
+.planting-recommendation-page #dashboardApp .section-description {
+    color: var(--recommendation-secondary) !important;
+    font-weight: 500;
+}
+
+.planting-recommendation-page #dashboardApp :is(.summary-card, .recommendation-card, .plant-advice-card, .tips-grid > div, .plant-now-card) {
+    color: var(--recommendation-cream) !important;
+    background: var(--recommendation-glass) !important;
+    border-color: rgba(234, 213, 141, 0.3) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2) !important;
+    color-scheme: dark;
+}
+
+.planting-recommendation-page #dashboardApp .summary-card h3,
+.planting-recommendation-page #dashboardApp :is(.recommendation-reasons-title, .recommendation-warnings-title, .plant-advice-card > div > div:first-child, .plant-now-section > div:first-child) {
+    color: var(--recommendation-gold) !important;
+    font-weight: 700 !important;
+}
+
+.planting-recommendation-page #dashboardApp .summary-card p,
+.planting-recommendation-page #dashboardApp :is(.recommendation-plant-name, .plant-advice-card h3, .tips-grid > div > div > div:last-child > div:first-child) {
+    color: var(--recommendation-cream) !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+.planting-recommendation-page #dashboardApp :is(.recommendation-header, .plant-now-card .plant-header) {
+    color: var(--recommendation-cream) !important;
+    background: rgba(6, 31, 22, 0.34) !important;
+    border-color: rgba(234, 213, 141, 0.22) !important;
+}
+
+.planting-recommendation-page #dashboardApp :is(.recommendation-reasons, .recommendation-warnings, .plant-now-content, .recommendation-footer, .plant-now-footer) {
+    color: var(--recommendation-secondary) !important;
+    background: transparent !important;
+    border-color: rgba(248, 244, 232, 0.15) !important;
+}
+
+.planting-recommendation-page #dashboardApp :is(.reason-item, .warning-item, .plant-advice-card > div > div:last-child, .tips-grid > div > div > div:last-child > div:last-child, .plant-now-section li, .plant-now-section > div:last-child, .plant-now-section > div:last-child > div) {
+    color: var(--recommendation-secondary) !important;
+    font-weight: 500;
+    opacity: 1 !important;
+}
+
+.planting-recommendation-page #dashboardApp :is(.planting-details-panel, .conditions-panel, .warning-panel) {
+    color: var(--recommendation-secondary) !important;
+    background: rgba(248, 244, 232, 0.08) !important;
+    border-color: rgba(248, 244, 232, 0.15) !important;
+}
+
+.planting-recommendation-page #dashboardApp :is(.planting-details-panel, .conditions-panel) {
+    color: #1a3a28 !important;
+    background: #f6f2e8 !important;
+    border-color: rgba(15, 81, 50, 0.14) !important;
+}
+
+.planting-recommendation-page #dashboardApp .conditions-panel {
+    background: #edf7ef !important;
+}
+
+.planting-recommendation-page #dashboardApp :is(.planting-details-panel, .conditions-panel) :is(div, strong) {
+    color: #1a3a28 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+.planting-recommendation-page #dashboardApp :is(.planting-details-panel, .conditions-panel).plant-now-section > div:last-child,
+.planting-recommendation-page #dashboardApp :is(.planting-details-panel, .conditions-panel).plant-now-section > div:last-child > div,
+.planting-recommendation-page #dashboardApp :is(.planting-details-panel, .conditions-panel).plant-now-section > div:last-child strong {
+    color: #0f5132 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+}
+
+.planting-recommendation-page #dashboardApp .warning-panel {
+    border-left-color: var(--recommendation-gold) !important;
+    background: rgba(234, 213, 141, 0.1) !important;
+}
+
+.planting-recommendation-page #dashboardApp .warning-panel > div:first-child {
+    color: var(--recommendation-gold) !important;
+}
+
+.planting-recommendation-page #dashboardApp .no-results,
+.planting-recommendation-page #dashboardApp .no-results p {
+    color: var(--recommendation-cream) !important;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.planting-recommendation-page #dashboardApp .no-results p + p {
+    color: var(--recommendation-supporting) !important;
+    font-weight: 500;
+}
+
+.planting-recommendation-page #dashboardApp .no-results a {
+    color: var(--recommendation-gold) !important;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .dark-app-page .no-results,
+    .dark-app-page .notification-page.is-empty {
+        padding: 1rem 0 !important;
+    }
+}

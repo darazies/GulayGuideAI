@@ -1,0 +1,575 @@
+/* Admin refinements layered on top of the shared GulayGuideAI app shell. */
+#dashboardApp.admin-app #sidebar {
+    color: #f8f4e8;
+    background: linear-gradient(
+        180deg,
+        #2f5d42 0%,
+        #234b36 50%,
+        #1e3d2e 100%
+    );
+    border-right: 1px solid rgba(212, 177, 90, .42);
+    box-shadow: 22px 0 54px rgba(6, 31, 22, .24);
+}
+
+#dashboardApp.admin-app .right-panel > main {
+    width: 100%;
+}
+
+#dashboardApp.admin-app .page-container {
+    display: grid;
+    gap: 1.5rem;
+}
+
+#dashboardApp.admin-app .admin-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+#dashboardApp.admin-app .admin-actions-group,
+#dashboardApp.admin-app .admin-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+#dashboardApp.admin-app .admin-action-menu {
+    position: relative;
+    width: fit-content;
+}
+
+#dashboardApp.admin-app .admin-action-menu > summary {
+    list-style: none;
+}
+
+#dashboardApp.admin-app .admin-action-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+#dashboardApp.admin-app .admin-action-menu__trigger {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(31, 107, 69, .25);
+    border-radius: 9px;
+    background: #fff;
+    color: #1f6b45;
+    cursor: pointer;
+}
+
+#dashboardApp.admin-app .admin-action-menu__trigger:hover,
+#dashboardApp.admin-app .admin-action-menu[open] .admin-action-menu__trigger {
+    border-color: #1f6b45;
+    background: rgba(31, 107, 69, .08);
+}
+
+#dashboardApp.admin-app .admin-action-menu__trigger svg {
+    width: 20px;
+    height: 20px;
+}
+
+#dashboardApp.admin-app .admin-action-menu__panel {
+    position: fixed;
+    z-index: 10000;
+    top: var(--action-menu-top, 0);
+    left: var(--action-menu-left, 0);
+    min-width: 145px;
+    overflow: hidden;
+    border: 1px solid rgba(31, 107, 69, .18);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(22, 49, 32, .18);
+}
+
+#dashboardApp.admin-app .admin-action-menu__panel a,
+#dashboardApp.admin-app .admin-action-menu__panel button {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: .7rem .85rem;
+    background: transparent;
+    color: #1a2e1f;
+    font: 600 .9rem 'DM Sans', sans-serif;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#dashboardApp.admin-app .admin-action-menu__panel a:hover,
+#dashboardApp.admin-app .admin-action-menu__panel button:hover {
+    background: rgba(31, 107, 69, .08);
+}
+
+#dashboardApp.admin-app .admin-action-menu__panel .admin-action-menu__danger {
+    color: #a63828;
+}
+
+#dashboardApp.admin-app .admin-actions .btn,
+#dashboardApp.admin-app .admin-actions .btn-primary,
+#dashboardApp.admin-app .admin-actions .btn-secondary {
+    width: auto;
+}
+
+#dashboardApp.admin-app .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+#dashboardApp.admin-app .summary-card {
+    min-height: 112px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    border: 1px solid var(--about-border);
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(232, 201, 111, .16), transparent 36%),
+        linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(6, 31, 22, .62));
+    box-shadow: var(--main-page-shadow);
+    color: var(--about-cream);
+    backdrop-filter: blur(18px);
+}
+
+#dashboardApp.admin-app .summary-card .label {
+    color: var(--about-gold-light);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+#dashboardApp.admin-app .summary-card .value {
+    color: var(--about-cream);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+#dashboardApp.admin-app .task-meta {
+    color: var(--about-cream-soft);
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+#dashboardApp.admin-app .section-card {
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--about-border);
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(232, 201, 111, .16), transparent 36%),
+        linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(6, 31, 22, .62));
+    box-shadow: var(--main-page-shadow);
+    color: var(--about-cream);
+    backdrop-filter: blur(18px);
+}
+
+#dashboardApp.admin-app .table-section {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+#dashboardApp.admin-app .section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+#dashboardApp.admin-app .section-header h2,
+#dashboardApp.admin-app .section-card h2 {
+    margin: 0;
+    color: var(--about-gold-light);
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+#dashboardApp.admin-app .section-header p {
+    max-width: 680px;
+    margin: 0.35rem 0 0;
+    color: var(--about-cream-soft);
+    line-height: 1.6;
+}
+
+#dashboardApp.admin-app .admin-filter {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(180px, 260px) auto;
+    gap: 0.85rem;
+    align-items: end;
+}
+
+#dashboardApp.admin-app .admin-filter.single {
+    grid-template-columns: minmax(220px, 1fr) auto;
+}
+
+#dashboardApp.admin-app .admin-import {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 1rem;
+}
+
+#dashboardApp.admin-app .admin-import small {
+    color: rgba(26, 46, 31, .72);
+    line-height: 1.5;
+}
+
+#dashboardApp.admin-app .admin-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+#dashboardApp.admin-app .admin-field label {
+    color: var(--about-gold-light);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+#dashboardApp.admin-app .admin-field input,
+#dashboardApp.admin-app .admin-field select,
+#dashboardApp.admin-app .admin-field textarea {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid rgba(232, 201, 111, .42);
+    border-radius: 8px;
+    padding: 0.72rem 0.85rem;
+    background: rgba(248, 244, 232, 0.96);
+    color: var(--text-dark);
+    font: 600 0.95rem 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#dashboardApp.admin-app .admin-field textarea {
+    min-height: 108px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+#dashboardApp.admin-app .admin-field input:focus,
+#dashboardApp.admin-app .admin-field select:focus,
+#dashboardApp.admin-app .admin-field textarea:focus {
+    border-color: var(--about-gold-light);
+    box-shadow: 0 0 0 3px rgba(232, 201, 111, .2);
+}
+
+#dashboardApp.admin-app .admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+#dashboardApp.admin-app .admin-field.full {
+    grid-column: 1 / -1;
+}
+
+.data-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    border: 1px solid var(--about-border);
+    border-radius: 14px;
+    background: rgba(248, 244, 232, .96);
+    box-shadow: var(--main-page-shadow);
+}
+
+.data-table-wrap::-webkit-scrollbar {
+    display: none;
+}
+
+#dashboardApp.admin-app .table-section .data-table-wrap {
+    max-height: clamp(320px, 52vh, 620px);
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+}
+
+#dashboardApp.admin-app .table-section .data-table {
+    background: rgba(248, 244, 232, .96);
+}
+
+.data-table th,
+.data-table td {
+    padding: 0.9rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(31, 107, 69, .12);
+    color: var(--text-dark);
+}
+
+.data-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-bottom: 2px solid rgba(232, 201, 111, .75);
+    color: var(--about-gold-light);
+    background: linear-gradient(180deg, #1f6b45, #174d34);
+    box-shadow: 0 3px 10px rgba(18, 49, 32, .18);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.data-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.data-table tbody tr:hover td {
+    background: rgba(149, 213, 178, .12);
+}
+
+.data-table__empty-cell {
+    padding: 0 !important;
+}
+
+.empty-state {
+    width: 100%;
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    background:
+        radial-gradient(circle at 100% 0%, rgba(232, 201, 111, .16), transparent 38%),
+        rgba(248, 244, 232, .95);
+}
+
+.empty-state__title {
+    margin: 0;
+    color: var(--text-dark);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.empty-state__message {
+    max-width: 560px;
+    margin: 0.45rem auto 0;
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+.empty-state__action {
+    margin-top: 1rem;
+}
+
+#dashboardApp.admin-app .admin-muted {
+    color: rgba(26, 46, 31, .72);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+#dashboardApp.admin-app .admin-note {
+    max-width: 420px;
+    white-space: pre-wrap;
+    line-height: 1.55;
+}
+
+#dashboardApp.admin-app .admin-thumb {
+    width: 86px;
+    height: 86px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(31, 107, 69, .22);
+    background: var(--cream);
+}
+
+#dashboardApp.admin-app .admin-pagination {
+    margin-top: 1rem;
+}
+
+#dashboardApp.admin-app .dataset-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#dashboardApp.admin-app .dataset-pagination__summary {
+    margin: 0;
+    color: rgba(26, 46, 31, .72);
+    font-size: .9rem;
+}
+
+#dashboardApp.admin-app .dataset-pagination__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+#dashboardApp.admin-app .dataset-page {
+    display: inline-flex;
+    min-width: 2.4rem;
+    min-height: 2.4rem;
+    align-items: center;
+    justify-content: center;
+    padding: .45rem .75rem;
+    border: 1px solid rgba(31, 107, 69, .25);
+    border-radius: 8px;
+    background: #fff;
+    color: #1f6b45;
+    text-decoration: none;
+}
+
+#dashboardApp.admin-app .dataset-page:hover,
+#dashboardApp.admin-app .dataset-page.is-current {
+    border-color: #1f6b45;
+    background: #1f6b45;
+    color: #fff;
+}
+
+#dashboardApp.admin-app .dataset-page.is-disabled {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+#dashboardApp.admin-app .notification {
+    margin-bottom: 0;
+}
+
+@media (max-width: 1100px) {
+    #dashboardApp.admin-app .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    #dashboardApp.admin-app .admin-actions {
+        align-items: stretch;
+    }
+
+    #dashboardApp.admin-app .admin-actions,
+    #dashboardApp.admin-app .admin-actions-group,
+    #dashboardApp.admin-app .admin-row-actions {
+        flex-direction: column;
+    }
+
+    #dashboardApp.admin-app .admin-actions .btn,
+    #dashboardApp.admin-app .admin-actions .btn-primary,
+    #dashboardApp.admin-app .admin-actions .btn-secondary,
+    #dashboardApp.admin-app .admin-actions button,
+    #dashboardApp.admin-app .admin-row-actions > *,
+    #dashboardApp.admin-app .admin-row-actions button,
+    #dashboardApp.admin-app .admin-row-actions a {
+        width: 100%;
+    }
+
+    #dashboardApp.admin-app .admin-filter,
+    #dashboardApp.admin-app .admin-filter.single,
+    #dashboardApp.admin-app .admin-import,
+    #dashboardApp.admin-app .admin-form-grid,
+    #dashboardApp.admin-app .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #dashboardApp.admin-app .section-card {
+        padding: 1rem;
+    }
+
+    #dashboardApp.admin-app .table-section {
+        padding: 0;
+    }
+
+    #dashboardApp.admin-app .dataset-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 560px) {
+    #dashboardApp.admin-app .page-container {
+        gap: 1rem;
+    }
+
+    #dashboardApp.admin-app .section-card {
+        padding: 0.9rem;
+        border-radius: 12px;
+    }
+
+    #dashboardApp.admin-app .section-header {
+        gap: 0.6rem;
+        margin-bottom: 0.85rem;
+    }
+
+    #dashboardApp.admin-app .section-header h2,
+    #dashboardApp.admin-app .section-card h2 {
+        font-size: 0.86rem;
+        line-height: 1.35;
+    }
+
+    #dashboardApp.admin-app .section-header p {
+        font-size: 0.9rem;
+    }
+
+    #dashboardApp.admin-app .admin-field input,
+    #dashboardApp.admin-app .admin-field select,
+    #dashboardApp.admin-app .admin-field textarea {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    #dashboardApp.admin-app .admin-actions-group {
+        width: 100%;
+    }
+
+    #dashboardApp.admin-app .summary-card {
+        min-height: 98px;
+        padding: 0.9rem;
+    }
+
+    #dashboardApp.admin-app .table-section .data-table-wrap {
+        max-height: none;
+        border-radius: 12px;
+        background: rgba(248, 244, 232, .96);
+    }
+
+    .data-table {
+        min-width: 680px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 0.78rem 0.85rem;
+    }
+
+    #dashboardApp.admin-app .admin-action-menu__panel {
+        min-width: 160px;
+        max-width: calc(100vw - 32px);
+    }
+
+    #dashboardApp.admin-app .dataset-pagination__links {
+        width: 100%;
+    }
+
+    #dashboardApp.admin-app .dataset-page {
+        min-width: 2.65rem;
+        min-height: 2.65rem;
+    }
+}

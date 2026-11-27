@@ -1,0 +1,136 @@
+/* Shared GulayGuideAI toast/snackbar treatment. */
+
+.toast {
+    --toast-accent: #2d7b52;
+    --toast-accent-deep: #174c34;
+    --toast-icon-bg: #dff1e4;
+    position: fixed !important;
+    z-index: 10050 !important;
+    top: max(20px, env(safe-area-inset-top)) !important;
+    right: max(20px, env(safe-area-inset-right)) !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    width: max-content;
+    min-width: min(300px, calc(100vw - 40px)) !important;
+    max-width: min(430px, calc(100vw - 40px)) !important;
+    min-height: 58px;
+    box-sizing: border-box;
+    margin: 0 !important;
+    padding: 0.8rem 1rem 0.8rem 0.85rem !important;
+    overflow: hidden;
+    border: 1px solid rgba(201, 168, 76, 0.52) !important;
+    border-left: 5px solid var(--toast-accent) !important;
+    border-radius: 15px !important;
+    color: #123322 !important;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(232, 201, 111, 0.2), transparent 42%),
+        linear-gradient(145deg, #fffdf7 0%, #f4f0e6 100%) !important;
+    box-shadow: 0 18px 42px rgba(6, 31, 22, 0.24), 0 4px 12px rgba(6, 31, 22, 0.12) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 650 !important;
+    line-height: 1.45 !important;
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -14px, 0) scale(0.98) !important;
+    animation: none;
+    transition: opacity 0.22s ease, transform 0.25s ease, visibility 0.25s ease !important;
+}
+
+.toast::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--toast-accent), #e8c96f);
+    opacity: 0.9;
+}
+
+.toast.show,
+.toast.toast-dynamic {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+.toast.is-leaving {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translate3d(0, -10px, 0) scale(0.98) !important;
+}
+
+.toast.success,
+.toast.toast-success {
+    --toast-accent: #2d7b52;
+    --toast-accent-deep: #174c34;
+    --toast-icon-bg: #dff1e4;
+}
+
+.toast.error,
+.toast.toast-error {
+    --toast-accent: #b85c38;
+    --toast-accent-deep: #7c351f;
+    --toast-icon-bg: #f8e2d8;
+    border-color: rgba(184, 92, 56, 0.4) !important;
+}
+
+.toast.warning,
+.toast.toast-warning {
+    --toast-accent: #c18a24;
+    --toast-accent-deep: #714d0e;
+    --toast-icon-bg: #fff0c9;
+}
+
+.toast > span:first-child {
+    display: inline-flex !important;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    box-sizing: border-box;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    border: 1px solid color-mix(in srgb, var(--toast-accent) 30%, transparent);
+    border-radius: 50%;
+    color: var(--toast-accent-deep) !important;
+    background: var(--toast-icon-bg);
+    font-size: 0.95rem !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+}
+
+.toast #toastMsg,
+.toast > span:last-child,
+.toast .toast-message {
+    min-width: 0;
+    color: #123322 !important;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+    .toast {
+        top: max(12px, env(safe-area-inset-top)) !important;
+        right: 12px !important;
+        left: 12px !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        padding: 0.75rem 0.85rem 0.75rem 0.75rem !important;
+        border-radius: 13px !important;
+        font-size: 0.86rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast {
+        transition: none !important;
+    }
+}

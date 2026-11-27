@@ -1,0 +1,48 @@
+{
+  "name": "GulayGuideAI - Your Vegetable Garden Assistant",
+  "short_name": "GulayGuideAI",
+  "description": "An AI-powered vegetable gardening companion that helps you grow plants with personalized schedules, weather recommendations, and expert guidance.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1a3a2a",
+  "background_color": "#ffffff",
+  "categories": ["productivity", "agriculture"],
+  "icons": [
+    {
+      "src": "/images/plants/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/plants/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/plants/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "My Plants",
+      "short_name": "Plants",
+      "description": "View and manage your plants",
+      "url": "/my-plants",
+      "icons": [
+        {
+          "src": "/images/plants/logo.png",
+          "sizes": "any"
+        }
+      ]
+    }
+  ]
+}

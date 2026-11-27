@@ -1,0 +1,835 @@
+/* Schedule Calendar Modal Styles */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.modal-header {
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 2px solid #f0f0f0;
+    background: linear-gradient(135deg, #6b9c5f 0%, #5a8e50 100%);
+    color: white;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#modalPlantName {
+    font-weight: 700;
+    color: #fff;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.modal-body {
+    padding: 24px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 24px;
+    border-top: 2px solid #f0f0f0;
+    background: #f9f9f9;
+    border-radius: 0 0 12px 12px;
+}
+
+/* Calendar Navigation */
+.calendar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 16px;
+}
+
+.calendar-nav button {
+    padding: 10px 16px;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.calendar-nav button:hover {
+    background: #6b9c5f;
+    color: white;
+    border-color: #6b9c5f;
+}
+
+.month-year-display {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    min-width: 150px;
+    text-align: center;
+}
+
+/* Calendar Grid */
+.calendar-container {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    max-width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.calendar-weekdays {
+    margin-bottom: 12px;
+}
+
+.weekday {
+    text-align: center;
+    font-weight: 600;
+    color: #666;
+    padding: 8px;
+    font-size: 12px;
+    min-width: 0;
+}
+
+.calendar-grid {
+    width: 100%;
+    grid-auto-rows: minmax(90px, auto);
+}
+
+.calendar-day {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 12px;
+    transition: all 0.2s;
+    position: relative;
+    min-height: 90px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.calendar-day:hover {
+    background: #f0f0f0;
+    border-color: #6b9c5f;
+}
+
+.calendar-day.other-month {
+    color: #ccc;
+    background: #fafafa;
+}
+
+.calendar-day.today {
+    background: #e8f5e9;
+    border-color: #6b9c5f;
+    font-weight: 600;
+}
+
+.calendar-day.selected {
+    background: #6b9c5f;
+    color: white;
+    border-color: #6b9c5f;
+}
+
+.calendar-day.has-tasks {
+    border: 2px solid #ff9800;
+}
+
+.calendar-day.selected.has-tasks {
+    border-color: white;
+}
+
+.day-number {
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.day-tasks-indicator {
+    font-size: 10px;
+    color: #666;
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    justify-content: center;
+    max-width: 100%;
+}
+
+.calendar-day.selected .day-tasks-indicator {
+    color: white;
+}
+
+.task-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--task-color, #00bcd4);
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.task-dot-planting,
+.task-dot-sowing,
+.task-dot-planting-sowing {
+    --task-color: #6b9c5f;
+}
+
+.task-dot-watering {
+    --task-color: #2196f3;
+}
+
+.task-dot-fertilization,
+.task-dot-fertilizing {
+    --task-color: #ff9800;
+}
+
+.task-dot-pruning {
+    --task-color: #4caf50;
+}
+
+.task-dot-harvesting,
+.task-dot-harvest {
+    --task-color: #f44336;
+}
+
+.task-dot-pest-control,
+.task-dot-pest_control,
+.task-dot-pest {
+    --task-color: #9c27b0;
+}
+
+.task-dot-care,
+.task-dot-inspection,
+.task-dot-care-inspection {
+    --task-color: #00bcd4;
+}
+
+/* Schedule Statistics */
+.schedule-stats {
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8f6 100%);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    border-left: 4px solid #4caf50;
+    flex-shrink: 0;
+}
+
+.stats-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.stats-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #333;
+}
+
+.stat-label {
+    font-weight: 600;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-item strong {
+    font-size: 16px;
+    color: #4caf50;
+    font-weight: 700;
+}
+
+.stat-separator {
+    color: #bbb;
+    font-size: 14px;
+}
+
+.stats-divider {
+    color: #ddd;
+    font-size: 20px;
+}
+
+/* Task Legend */
+.task-legend {
+    background: #f5f5f5;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    border-left: 4px solid #6b9c5f;
+    flex-shrink: 0;
+}
+
+.task-legend h4 {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.legend-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #666;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Task Summary */
+.task-summary {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    flex-shrink: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-summary h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: none;
+    overflow-y: auto;
+}
+
+.task-item {
+    --task-color: #6b9c5f;
+    background: white;
+    border: 1px solid color-mix(in srgb, var(--task-color) 35%, #dddddd);
+    border-left: 4px solid var(--task-color);
+    padding: 12px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.task-item:hover {
+    background: color-mix(in srgb, var(--task-color) 10%, #ffffff);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.task-item.task-completed {
+    opacity: 0.6;
+    background: #e8f5e9;
+}
+
+.task-item.task-completed .task-name {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-item.planting,
+.task-item.sowing,
+.task-item.planting-sowing {
+    --task-color: #6b9c5f;
+}
+
+.task-item.watering {
+    --task-color: #2196f3;
+}
+
+.task-item.fertilization,
+.task-item.fertilizing {
+    --task-color: #ff9800;
+}
+
+.task-item.pruning {
+    --task-color: #4caf50;
+}
+
+.task-item.harvesting,
+.task-item.harvest {
+    --task-color: #f44336;
+}
+
+.task-item.pest-control,
+.task-item.pest_control,
+.task-item.pest {
+    --task-color: #9c27b0;
+}
+
+.task-item.care,
+.task-item.inspection,
+.task-item.care-inspection {
+    --task-color: #00bcd4;
+}
+
+.task-icon {
+    font-size: 18px;
+    min-width: 24px;
+    color: var(--task-color);
+    filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--task-color) 35%, transparent));
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-name {
+    font-weight: 500;
+    color: #333;
+    font-size: 13px;
+}
+
+.task-frequency {
+    font-size: 12px;
+    color: #999;
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    accent-color: var(--task-color);
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.no-tasks {
+    text-align: center;
+    color: #999;
+    padding: 12px;
+    font-size: 13px;
+}
+
+/* Care Tips */
+.care-tips-container {
+    background: #fff3e0;
+    border-left: 4px solid #ff9800;
+    border-radius: 6px;
+    padding: 16px;
+}
+
+.care-tips-container h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.care-tips {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.care-tips ul,
+.care-tips ol {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.care-tips li {
+    margin: 4px 0;
+}
+
+.care-tips strong {
+    color: #333;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: #6b9c5f;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5a8e50;
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modal-content {
+        max-width: 95vw;
+        max-height: 95vh;
+    }
+
+    .calendar-nav {
+        flex-wrap: wrap;
+    }
+
+    .month-year-display {
+        flex-basis: 100%;
+        margin: 8px 0;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 4px;
+        font-size: 11px;
+    }
+
+    .day-number {
+        font-size: 11px;
+    }
+
+    .legend-items {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .task-legend {
+        padding: 12px;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+}
+
+/* About-inspired care schedule modal refresh */
+#scheduleCalendarModal.modal-overlay {
+    background:
+        radial-gradient(circle at 16% 10%, rgba(232, 201, 111, .2), transparent 28%),
+        rgba(3, 18, 12, .78);
+    backdrop-filter: blur(9px);
+}
+
+#scheduleCalendarModal .modal-content {
+    max-width: 980px;
+    border-radius: 24px;
+    border: 1px solid rgba(232, 201, 111, .36);
+    background: linear-gradient(180deg, #fffdf8 0%, #f8f4ec 100%);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .36);
+}
+
+#scheduleCalendarModal .modal-header {
+    padding: 22px 26px;
+    background:
+        radial-gradient(circle at 95% 0%, rgba(232, 201, 111, .26), transparent 35%),
+        linear-gradient(135deg, #1f6b45 0%, #0f5132 45%, #061f16 100%);
+    border-bottom: 1px solid rgba(232, 201, 111, .44);
+}
+
+#scheduleCalendarModal .modal-header h2 {
+    color: #e8c96f;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(1.35rem, 2vw, 1.85rem);
+    line-height: 1.15;
+}
+
+#scheduleCalendarModal #modalPlantName {
+    color: #fff8dc;
+}
+
+#scheduleCalendarModal .modal-body {
+    gap: 18px;
+    padding: clamp(18px, 3vw, 28px);
+    background:
+        radial-gradient(circle at 100% 0%, rgba(149, 213, 178, .18), transparent 32%),
+        #fbf8f0;
+}
+
+#scheduleCalendarModal .schedule-generation-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    color: #0f5132;
+    background: #fff8e4;
+    border: 1px solid rgba(201, 168, 76, .42);
+    box-shadow: 0 10px 24px rgba(95, 72, 21, .1);
+    font-weight: 800;
+}
+
+#scheduleCalendarModal .schedule-generation-status.hidden,
+#scheduleCalendarModal .schedule-generation-status .hidden {
+    display: none;
+}
+
+#scheduleCalendarModal .schedule-generation-status.is-error {
+    color: #7f1d1d;
+    background: #fff1e8;
+    border-color: rgba(185, 28, 28, .28);
+}
+
+#scheduleCalendarModal .calendar-nav {
+    margin-bottom: 16px;
+}
+
+#scheduleCalendarModal .calendar-nav button,
+#scheduleCalendarModal .btn-primary,
+#scheduleCalendarModal .btn-secondary {
+    border-radius: 999px;
+    font-weight: 800;
+}
+
+#scheduleCalendarModal .calendar-nav button {
+    color: #0f5132;
+    background: #fff8e4;
+    border: 1px solid rgba(201, 168, 76, .44);
+    box-shadow: 0 8px 18px rgba(95, 72, 21, .1);
+}
+
+#scheduleCalendarModal .calendar-nav button:hover {
+    color: #fff8dc;
+    background: linear-gradient(135deg, #1f6b45, #0f5132);
+    border-color: rgba(232, 201, 111, .5);
+}
+
+#scheduleCalendarModal .month-year-display {
+    color: #0b3323;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+}
+
+#scheduleCalendarModal .calendar-container,
+#scheduleCalendarModal .task-summary,
+#scheduleCalendarModal .schedule-stats,
+#scheduleCalendarModal .task-legend {
+    border-radius: 18px;
+    border: 1px solid rgba(31, 107, 69, .18);
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 14px 32px rgba(15, 81, 50, .1);
+}
+
+#scheduleCalendarModal .calendar-container {
+    padding: 18px;
+}
+
+#scheduleCalendarModal .weekday {
+    color: #55725f;
+}
+
+#scheduleCalendarModal .calendar-day {
+    border-radius: 12px;
+    border-color: rgba(31, 107, 69, .18);
+}
+
+#scheduleCalendarModal .calendar-day:hover {
+    background: #f4fbf1;
+    border-color: #1f6b45;
+}
+
+#scheduleCalendarModal .calendar-day.selected {
+    background: linear-gradient(135deg, #1f6b45, #0f5132);
+    border-color: #e8c96f;
+}
+
+#scheduleCalendarModal .calendar-day.today {
+    background: #fff8e4;
+    border-color: #c9a84c;
+}
+
+#scheduleCalendarModal .schedule-stats {
+    border-left: 5px solid #c9a84c;
+}
+
+#scheduleCalendarModal .stat-item strong {
+    color: #0f5132;
+}
+
+#scheduleCalendarModal .task-legend {
+    border-left: 5px solid #e8c96f;
+    background:
+        linear-gradient(135deg, rgba(255, 248, 228, .95), rgba(244, 251, 241, .95));
+}
+
+#scheduleCalendarModal .task-legend h4,
+#scheduleCalendarModal .task-summary h3 {
+    color: #0b3323;
+    font-size: .82rem;
+    letter-spacing: .09em;
+}
+
+#scheduleCalendarModal .legend-item {
+    min-height: 34px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    color: #244530;
+    background: rgba(255, 255, 255, .76);
+    border: 1px solid rgba(31, 107, 69, .12);
+    font-weight: 700;
+}
+
+#scheduleCalendarModal .legend-dot {
+    width: 11px;
+    height: 11px;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .9), 0 4px 10px rgba(0, 0, 0, .16);
+}
+
+#scheduleCalendarModal .task-item {
+    border-radius: 14px;
+    border: 1px solid rgba(31, 107, 69, .12);
+    border-left-width: 5px;
+    border-left-color: var(--task-color, #6b9c5f);
+    background:
+        linear-gradient(90deg, color-mix(in srgb, var(--task-color, #6b9c5f) 12%, #ffffff) 0%, #ffffff 76%);
+    box-shadow: 0 8px 18px rgba(15, 81, 50, .08);
+}
+
+#scheduleCalendarModal .task-item:hover {
+    background:
+        linear-gradient(90deg, color-mix(in srgb, var(--task-color, #6b9c5f) 18%, #ffffff) 0%, #ffffff 76%);
+}
+
+#scheduleCalendarModal .modal-footer {
+    padding: 18px 26px 22px;
+    background: #f3ead7;
+    border-top: 1px solid rgba(201, 168, 76, .28);
+}
+
+#scheduleCalendarModal .btn-primary {
+    color: #fff8dc;
+    background: linear-gradient(135deg, #1f6b45 0%, #0f5132 58%, #061f16 100%);
+    border: 1px solid rgba(232, 201, 111, .45);
+    box-shadow: 0 12px 26px rgba(15, 81, 50, .28);
+}
+
+#scheduleCalendarModal .btn-secondary {
+    color: #0f5132;
+    background: #fff8e4;
+    border: 1px solid rgba(201, 168, 76, .5);
+    box-shadow: 0 8px 18px rgba(95, 72, 21, .12);
+}
+
+#scheduleCalendarModal .btn-secondary:hover {
+    color: #061f16;
+    background: #e8c96f;
+}
+
+#scheduleCalendarModal #saveScheduleBtn:disabled {
+    color: rgba(255, 248, 220, .78);
+    background: linear-gradient(135deg, #6f806d, #4d6255);
+    border-color: rgba(232, 201, 111, .22);
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: .68;
+}

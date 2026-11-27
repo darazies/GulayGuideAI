@@ -1,0 +1,203 @@
+/* Shared page header system for all main application pages. */
+.right-panel {
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 24px 0 48px !important;
+}
+
+.page-container,
+.page-header {
+    width: 90% !important;
+    max-width: 1600px !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+    box-sizing: border-box !important;
+}
+
+.page-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    padding-top: 24px !important;
+    margin-top: 0 !important;
+    margin-bottom: 32px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+    text-align: center !important;
+}
+
+.page-header::before,
+.page-header::after {
+    display: none !important;
+}
+
+.page-header > div,
+.page-header__title-row,
+.page-header__toolbar {
+    width: 100% !important;
+    max-width: none !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.page-header__toolbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1rem !important;
+    margin: 0 0 16px !important;
+    flex-wrap: wrap !important;
+}
+
+.page-header__title-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    text-align: center !important;
+}
+
+.page-header__icon {
+    width: 32px !important;
+    height: 32px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 32px !important;
+    color: #EAD58D !important;
+    font-size: 32px !important;
+    line-height: 1 !important;
+}
+
+.page-header h1,
+.page-title,
+.content-area .page-title,
+.right-panel > main .page-title {
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #EAD58D !important;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    text-shadow: 0 14px 30px rgba(0, 0, 0, .32) !important;
+}
+
+.page-header p,
+.page-subtitle,
+.page-sub,
+.content-area .page-sub,
+.right-panel > main .page-sub {
+    max-width: 760px !important;
+    margin: 8px auto 0 !important;
+    padding: 0 !important;
+    color: rgba(248,244,232,0.85) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    line-height: 1.65 !important;
+    letter-spacing: 0 !important;
+    text-align: center !important;
+    text-shadow: 0 10px 24px rgba(0, 0, 0, .24) !important;
+}
+
+html body :is(#dashboardApp, #notificationsApp, #profileApp) .right-panel .page-header .page-header__title-row h1,
+html body #plantInformationApp .content-area .page-header .page-header__title-row h1 {
+    color: #EAD58D !important;
+    font-size: 2rem !important;
+}
+
+html body :is(#dashboardApp, #notificationsApp, #profileApp) .right-panel .page-header p,
+html body #plantInformationApp .content-area .page-header p {
+    color: rgba(248,244,232,0.85) !important;
+    font-size: 1rem !important;
+}
+
+.page-container {
+    padding: 0 !important;
+}
+
+body.dark-app-page :is(#dashboardApp, #notificationsApp, #profileApp) .right-panel,
+body.dark-app-page #plantInformationApp .content-area {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 12% 6%, rgba(232, 201, 111, 0.2), transparent 26%),
+        radial-gradient(circle at 88% 12%, rgba(82, 183, 136, 0.18), transparent 31%),
+        radial-gradient(circle at 45% 100%, rgba(45, 138, 93, 0.3), transparent 38%),
+        linear-gradient(150deg, #1f6b45 0%, #0f5132 34%, #0b3323 68%, #061f16 100%) !important;
+}
+
+body.dark-app-page :is(#dashboardApp, #notificationsApp, #profileApp) .right-panel::before,
+body.dark-app-page #plantInformationApp .content-area::before {
+    content: '' !important;
+    position: absolute !important;
+    z-index: 0 !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    pointer-events: none !important;
+    opacity: 0.14 !important;
+    background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2395d5b2' stroke-opacity='.42' stroke-width='1.2'%3E%3Cpath d='M32 103C19 72 29 43 63 26c15 33 4 63-31 77Z'/%3E%3Cpath d='M39 91c9-24 21-43 24-65'/%3E%3Cpath d='M85 112c-13-28-5-53 26-70 14 31 4 58-26 70Z'/%3E%3Cpath d='M91 101c8-23 16-39 20-59'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-repeat: repeat !important;
+    background-position: center top !important;
+    background-size: 220px 220px !important;
+}
+
+body.dark-app-page :is(#dashboardApp, #notificationsApp, #profileApp) .right-panel > *,
+body.dark-app-page #plantInformationApp .content-area > * {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 1024px) {
+    .page-header h1,
+    .page-title,
+    .content-area .page-title,
+    .right-panel > main .page-title,
+    html body :is(#dashboardApp, #notificationsApp, #profileApp) .right-panel .page-header .page-header__title-row h1,
+    html body #plantInformationApp .content-area .page-header .page-header__title-row h1 {
+        font-size: 1.75rem !important;
+    }
+
+    html body :is(#dashboardApp, #notificationsApp, #profileApp) .right-panel .page-header p,
+    html body #plantInformationApp .content-area .page-header p {
+        font-size: 1rem !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .right-panel {
+        padding-top: 16px !important;
+    }
+
+    .page-header h1,
+    .page-title,
+    .content-area .page-title,
+    .right-panel > main .page-title,
+    html body :is(#dashboardApp, #notificationsApp, #profileApp) .right-panel .page-header .page-header__title-row h1,
+    html body #plantInformationApp .content-area .page-header .page-header__title-row h1 {
+        font-size: 1.5rem !important;
+    }
+
+    html body :is(#dashboardApp, #notificationsApp, #profileApp) .right-panel .page-header p,
+    html body #plantInformationApp .content-area .page-header p {
+        font-size: 1rem !important;
+    }
+
+    .page-header__icon {
+        width: 24px !important;
+        height: 24px !important;
+        flex-basis: 24px !important;
+        font-size: 24px !important;
+    }
+}

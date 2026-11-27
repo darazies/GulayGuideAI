@@ -1,0 +1,271 @@
+/* Shared search and filter controls
+   Loaded after page styles so legacy card wrappers cannot reappear. */
+
+:root {
+    --search-filter-surface: #f3f0df;
+    --search-filter-surface-hover: #f8f5e9;
+    --search-filter-text: #123322;
+    --search-filter-placeholder: #626e64;
+    --search-filter-border: rgba(149, 181, 144, 0.78);
+    --search-filter-gold: #e8c96f;
+    --search-filter-gold-deep: #c9a84c;
+    --search-filter-green: #174c34;
+}
+
+/* Remove the large parent cards while preserving layout hooks. */
+#dashboardApp .search-bar,
+#dashboardApp .filters-section,
+#dashboardApp .detail-search-bar,
+#plantInformationApp .search-filter {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+#dashboardApp .search-bar {
+    margin: 0 0 1rem !important;
+}
+
+#dashboardApp .filters-section {
+    margin: 0 0 1.5rem !important;
+}
+
+#dashboardApp .filters-section form,
+#dashboardApp .filters-container {
+    display: flex !important;
+    width: 100%;
+    gap: 0.8rem !important;
+    align-items: flex-end !important;
+    flex-wrap: wrap !important;
+}
+
+#dashboardApp .filter-group {
+    display: flex !important;
+    flex: 1 1 190px;
+    min-width: 0;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.4rem !important;
+}
+
+#dashboardApp .filter-group:empty {
+    display: none !important;
+}
+
+#dashboardApp .filter-group label {
+    margin: 0 !important;
+    color: #f2df9a !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* Unified cream/sage control surface. */
+#dashboardApp .search-bar input,
+#dashboardApp .detail-search-bar input,
+#dashboardApp .filters-section input,
+#dashboardApp .filters-section select,
+#dashboardApp .filter-group select,
+#plantInformationApp .search-box input,
+#plantInformationApp .category-dropdown {
+    min-height: 46px !important;
+    box-sizing: border-box;
+    border: 1px solid var(--search-filter-border) !important;
+    border-radius: 13px !important;
+    color: var(--search-filter-text) !important;
+    background-color: var(--search-filter-surface) !important;
+    box-shadow: 0 7px 18px rgba(6, 31, 22, 0.1) !important;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem !important;
+    font-weight: 600;
+    line-height: 1.3;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+#dashboardApp .search-bar input,
+#dashboardApp .detail-search-bar input,
+#plantInformationApp .search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.8rem !important;
+    background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23174c34' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: 1rem 50% !important;
+    background-size: 17px 17px !important;
+}
+
+#dashboardApp .filters-section select,
+#dashboardApp .filter-group select,
+#plantInformationApp .category-dropdown {
+    width: 100%;
+    min-width: 0 !important;
+    padding: 0.72rem 2.45rem 0.72rem 0.9rem !important;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg width='14' height='9' viewBox='0 0 14 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m2 2 5 5 5-5' stroke='%23174c34' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.9rem center !important;
+    background-size: 12px 8px !important;
+}
+
+#dashboardApp .search-bar input::placeholder,
+#dashboardApp .detail-search-bar input::placeholder,
+#dashboardApp .filters-section input::placeholder,
+#plantInformationApp .search-box input::placeholder {
+    color: var(--search-filter-placeholder) !important;
+    font-weight: 500;
+    opacity: 1;
+}
+
+#dashboardApp .search-bar input:hover,
+#dashboardApp .detail-search-bar input:hover,
+#dashboardApp .filters-section select:hover,
+#dashboardApp .filter-group select:hover,
+#plantInformationApp .search-box input:hover,
+#plantInformationApp .category-dropdown:hover {
+    border-color: rgba(201, 168, 76, 0.72) !important;
+    background-color: var(--search-filter-surface-hover) !important;
+}
+
+#dashboardApp .search-bar input:focus,
+#dashboardApp .detail-search-bar input:focus,
+#dashboardApp .filters-section input:focus,
+#dashboardApp .filters-section select:focus,
+#dashboardApp .filter-group select:focus,
+#plantInformationApp .search-box input:focus,
+#plantInformationApp .category-dropdown:focus {
+    border-color: var(--search-filter-gold) !important;
+    background-color: #fffaf0 !important;
+    box-shadow: 0 0 0 4px rgba(232, 201, 111, 0.2), 0 9px 22px rgba(6, 31, 22, 0.14) !important;
+}
+
+#dashboardApp .filter-group select option,
+#plantInformationApp .category-dropdown option {
+    color: var(--search-filter-text);
+    background: #f8f4ec;
+}
+
+/* Reset actions use the app's gold accent instead of a disconnected danger red. */
+#dashboardApp .btn-reset,
+#dashboardApp .reset-filter-btn,
+#plantInformationApp .reset-filter-btn {
+    display: inline-flex;
+    min-height: 46px;
+    width: auto;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 0.72rem 1.05rem !important;
+    border: 1px solid var(--search-filter-gold) !important;
+    border-radius: 13px !important;
+    color: var(--search-filter-green) !important;
+    background: linear-gradient(135deg, #f2d982, var(--search-filter-gold-deep)) !important;
+    box-shadow: 0 7px 18px rgba(201, 168, 76, 0.2) !important;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem !important;
+    font-weight: 800 !important;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#dashboardApp .btn-reset:hover,
+#dashboardApp .reset-filter-btn:hover,
+#plantInformationApp .reset-filter-btn:hover {
+    color: #0b3323 !important;
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(201, 168, 76, 0.28) !important;
+}
+
+/* Plant Catalog places every control in one responsive row. */
+#plantInformationApp .search-filter {
+    display: grid !important;
+    grid-template-columns: minmax(240px, 2fr) repeat(4, minmax(145px, 1fr)) auto;
+    gap: 0.75rem !important;
+    align-items: center;
+    margin: 0 0 1.25rem !important;
+}
+
+#plantInformationApp .search-box {
+    min-width: 0;
+}
+
+#plantInformationApp .search-icon {
+    display: none !important;
+}
+
+#plantInformationApp .reset-filter-btn {
+    height: auto !important;
+}
+
+@media (max-width: 1180px) {
+    #plantInformationApp .search-filter {
+        grid-template-columns: minmax(240px, 2fr) repeat(2, minmax(155px, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    #dashboardApp .filters-section form,
+    #dashboardApp .filters-container {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #dashboardApp .filter-group {
+        width: 100%;
+    }
+
+    #plantInformationApp .search-filter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #plantInformationApp .search-box {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 520px) {
+    #dashboardApp .filters-section form,
+    #dashboardApp .filters-container,
+    #plantInformationApp .search-filter {
+        grid-template-columns: 1fr;
+    }
+
+    #dashboardApp .filter-group,
+    #plantInformationApp .search-box {
+        grid-column: auto;
+    }
+
+    #dashboardApp .btn-reset,
+    #dashboardApp .reset-filter-btn,
+    #plantInformationApp .reset-filter-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #dashboardApp .search-bar input,
+    #dashboardApp .detail-search-bar input,
+    #dashboardApp .filters-section select,
+    #dashboardApp .filter-group select,
+    #plantInformationApp .search-box input,
+    #plantInformationApp .category-dropdown,
+    #dashboardApp .btn-reset,
+    #plantInformationApp .reset-filter-btn {
+        transition: none;
+    }
+}

@@ -1,0 +1,286 @@
+/* Care Schedule-inspired modal system for all main application modals. */
+
+body .modal-overlay,
+body .modal {
+    box-sizing: border-box;
+    padding: clamp(1rem, 3vw, 2rem) !important;
+    background:
+        radial-gradient(circle at 16% 10%, rgba(232, 201, 111, .2), transparent 28%),
+        rgba(3, 18, 12, .8) !important;
+    backdrop-filter: blur(9px) !important;
+}
+
+body .modal-content,
+body .modal-panel {
+    width: min(100%, 620px) !important;
+    max-width: min(620px, 94vw) !important;
+    max-height: min(90vh, 860px) !important;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: column !important;
+    color: #123322 !important;
+    border: 1px solid rgba(232, 201, 111, .4) !important;
+    border-radius: 22px !important;
+    background: #fbf8f0 !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .38), 0 0 0 1px rgba(255, 255, 255, .18) inset !important;
+    overflow: hidden !important;
+}
+
+body #scheduleCalendarModal .modal-content {
+    width: min(100%, 980px) !important;
+    max-width: min(980px, 95vw) !important;
+}
+
+body .modal-header {
+    flex: 0 0 auto;
+    min-height: 72px;
+    box-sizing: border-box;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1rem !important;
+    margin: 0 !important;
+    padding: 1.2rem 1.4rem !important;
+    color: #fff8dc !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(232, 201, 111, .44) !important;
+    background:
+        radial-gradient(circle at 96% 0%, rgba(232, 201, 111, .26), transparent 36%),
+        linear-gradient(135deg, #1f6b45 0%, #0f5132 46%, #061f16 100%) !important;
+}
+
+body .modal-header h1,
+body .modal-header h2,
+body .modal-header h3,
+body .modal-panel > h2,
+body .modal-panel > h3 {
+    min-width: 0;
+    margin: 0 !important;
+    color: #e8c96f !important;
+    font-family: 'Playfair Display', Georgia, serif !important;
+    font-size: clamp(1.25rem, 2vw, 1.65rem) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere;
+    text-shadow: 0 9px 22px rgba(0, 0, 0, .24) !important;
+}
+
+body .modal-close {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #fff8dc !important;
+    border: 1px solid rgba(232, 201, 111, .4) !important;
+    border-radius: 50% !important;
+    background: rgba(248, 244, 236, .12) !important;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .18) !important;
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+}
+
+body .modal-close:hover {
+    color: #061f16 !important;
+    border-color: #e8c96f !important;
+    background: #e8c96f !important;
+    transform: rotate(4deg) !important;
+}
+
+body .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: clamp(1.2rem, 3vw, 1.65rem) !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: #253d2d !important;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(149, 213, 178, .16), transparent 34%),
+        #fbf8f0 !important;
+}
+
+body .modal-body p,
+body .modal-body li,
+body .modal-body span,
+body .modal-body div {
+    overflow-wrap: anywhere;
+}
+
+body .modal-body p,
+body .modal-body li {
+    color: #405746 !important;
+    line-height: 1.65 !important;
+}
+
+body .modal-body label,
+body .modal-body strong,
+body .modal-body h3,
+body .modal-body h4 {
+    color: #174c34 !important;
+}
+
+body .modal-body small,
+body .modal-body .helper-text,
+body .modal-body .input-hint {
+    color: #657866 !important;
+    line-height: 1.5;
+}
+
+body .modal-body input:not([type="checkbox"]):not([type="radio"]),
+body .modal-body select,
+body .modal-body textarea {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: .7rem .85rem !important;
+    color: #123322 !important;
+    border: 1px solid rgba(45, 123, 82, .3) !important;
+    border-radius: 11px !important;
+    background: #fffdf7 !important;
+    box-shadow: 0 5px 14px rgba(6, 31, 22, .08) !important;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body .modal-body input:focus,
+body .modal-body select:focus,
+body .modal-body textarea:focus {
+    outline: none !important;
+    border-color: #e8c96f !important;
+    box-shadow: 0 0 0 4px rgba(232, 201, 111, .2) !important;
+}
+
+body .modal-footer,
+body .modal-actions {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: .75rem !important;
+    margin: 0 !important;
+    padding: 1rem 1.4rem 1.25rem !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(201, 168, 76, .3) !important;
+    background: #f3ead7 !important;
+}
+
+body .modal-footer :where(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-discard, .btn-logout, button),
+body .modal-actions :where(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-discard, .btn-logout, button) {
+    flex: 1 1 150px !important;
+    width: auto !important;
+    min-width: 120px !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: .72rem 1rem !important;
+    border-radius: 11px !important;
+    font-size: .875rem !important;
+    font-weight: 800 !important;
+}
+
+body .modal-footer :where(.btn-primary, .btn.btn-primary, button.btn-primary),
+body .modal-actions :where(.btn-primary, .btn.btn-primary, button.btn-primary) {
+    color: #fff8dc !important;
+    border: 1px solid rgba(232, 201, 111, .44) !important;
+    background: linear-gradient(135deg, #1f6b45 0%, #0f5132 58%, #061f16 100%) !important;
+    box-shadow: 0 10px 24px rgba(15, 81, 50, .26) !important;
+}
+
+body .modal-footer :where(.btn-secondary, .btn.btn-secondary, button.btn-secondary, .btn-discard),
+body .modal-actions :where(.btn-secondary, .btn.btn-secondary, button.btn-secondary, .btn-discard) {
+    color: #0f5132 !important;
+    border: 1px solid rgba(201, 168, 76, .5) !important;
+    background: #fff8e4 !important;
+    box-shadow: 0 7px 17px rgba(95, 72, 21, .12) !important;
+}
+
+body .modal-footer :where(.btn-secondary, .btn.btn-secondary, button.btn-secondary, .btn-discard):hover:not(:disabled),
+body .modal-actions :where(.btn-secondary, .btn.btn-secondary, button.btn-secondary, .btn-discard):hover:not(:disabled) {
+    color: #061f16 !important;
+    background: #e8c96f !important;
+}
+
+body .modal-footer button:disabled,
+body .modal-footer .btn:disabled,
+body .modal-actions button:disabled,
+body .modal-actions .btn:disabled {
+    color: #617363 !important;
+    border-color: rgba(149, 181, 144, .55) !important;
+    background: linear-gradient(135deg, #dce7d8, #e9e4cf) !important;
+    box-shadow: none !important;
+    opacity: .64 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+/* Content adapters for older component modals with inline presentation. */
+body #weatherReportModal .modal-body > div,
+body #plantDatePickerModal .modal-body > div:last-of-type {
+    color: #123322 !important;
+    border: 1px solid rgba(45, 123, 82, .18) !important;
+    border-left: 4px solid #c9a84c !important;
+    border-radius: 13px !important;
+    background: linear-gradient(145deg, #fff8e4, #edf7e9) !important;
+    box-shadow: 0 9px 22px rgba(6, 31, 22, .1) !important;
+}
+
+body #weatherReportModal .modal-body > div:first-child {
+    border-left-color: #2d7b52 !important;
+    background: linear-gradient(145deg, #e5f3e5, #fff8e4) !important;
+}
+
+body #weatherReportModal .modal-body > div:first-child div,
+body #weatherReportModal .modal-body > div:first-child span {
+    color: #123322 !important;
+}
+
+body #weatherReportModal .modal-body > div:first-child > div:last-child {
+    border-top-color: rgba(45, 123, 82, .22) !important;
+}
+
+@media (max-width: 620px) {
+    body .modal-overlay,
+    body .modal {
+        align-items: flex-end !important;
+        padding: .75rem !important;
+    }
+
+    body .modal-content,
+    body .modal-panel,
+    body #scheduleCalendarModal .modal-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 92vh !important;
+        border-radius: 18px !important;
+    }
+
+    body .modal-header {
+        min-height: 64px;
+        padding: 1rem 1.1rem !important;
+    }
+
+    body .modal-footer,
+    body .modal-actions {
+        padding: .9rem 1rem 1rem !important;
+    }
+
+    body .modal-footer :where(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-discard, .btn-logout, button),
+    body .modal-actions :where(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-discard, .btn-logout, button) {
+        flex-basis: 100% !important;
+        width: 100% !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .modal-content,
+    body .modal-panel { animation: none !important; }
+}

@@ -1,0 +1,359 @@
+/* Survey readability and cream-card theme pass. */
+
+#surveyApp {
+    --survey-cream: #fff8e7;
+    --survey-cream-soft: #f5edd9;
+    --survey-cream-deep: #eadfbe;
+    --survey-forest: #123322;
+    --survey-olive: #4b624e;
+    --survey-gold: #e8c96f;
+    --survey-gold-deep: #c9a84c;
+    --survey-sage: #95d5b2;
+    --survey-green: #2d7b52;
+    --survey-border: rgba(232, 201, 111, 0.46);
+    background:
+        radial-gradient(circle at 12% 6%, rgba(232, 201, 111, 0.2), transparent 26%),
+        radial-gradient(circle at 88% 12%, rgba(82, 183, 136, 0.18), transparent 31%),
+        linear-gradient(150deg, #1f6b45 0%, #0f5132 40%, #0b3323 72%, #061f16 100%) !important;
+}
+
+#surveyApp .left-panel {
+    border-right: 1px solid rgba(232, 201, 111, 0.26);
+    background:
+        radial-gradient(circle at 8% 10%, rgba(232, 201, 111, 0.14), transparent 30%),
+        linear-gradient(160deg, rgba(31, 107, 69, 0.98), rgba(11, 51, 35, 0.99)) !important;
+    box-shadow: 18px 0 44px rgba(0, 0, 0, 0.16);
+}
+
+#surveyApp .left-panel::before,
+#surveyApp .right-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2395d5b2' stroke-opacity='.42' stroke-width='1.2'%3E%3Cpath d='M32 103C19 72 29 43 63 26c15 33 4 63-31 77Z'/%3E%3Cpath d='M39 91c9-24 21-43 24-65'/%3E%3Cpath d='M85 112c-13-28-5-53 26-70 14 31 4 58-26 70Z'/%3E%3Cpath d='M91 101c8-23 16-39 20-59'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 220px 220px;
+}
+
+#surveyApp .left-panel > *,
+#surveyApp .right-panel > * {
+    position: relative;
+    z-index: 1;
+}
+
+#surveyApp .right-panel {
+    position: relative;
+    isolation: isolate;
+    color: #f8f4ec;
+    background:
+        radial-gradient(circle at 88% 8%, rgba(232, 201, 111, 0.13), transparent 25%),
+        radial-gradient(circle at 12% 84%, rgba(82, 183, 136, 0.14), transparent 30%),
+        linear-gradient(145deg, #1f6b45 0%, #0f5132 42%, #0b3323 76%, #061f16 100%) !important;
+}
+
+#surveyApp .survey-body {
+    width: min(100%, 980px);
+    margin: 0 auto;
+}
+
+#surveyApp .hero-eyebrow,
+#surveyApp .step-eyebrow {
+    color: var(--survey-gold) !important;
+    font-weight: 800;
+    text-shadow: 0 5px 16px rgba(0, 0, 0, 0.24);
+}
+
+#surveyApp .logo-name {
+    color: #fff8ea !important;
+    font-weight: 800;
+}
+
+#surveyApp .logo-sub {
+    color: #ead58d !important;
+    font-size: 0.68rem;
+    font-weight: 700;
+    opacity: 1 !important;
+}
+
+#surveyApp .hero-title {
+    color: #fff9e8 !important;
+    text-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+#surveyApp .hero-title em {
+    color: var(--survey-gold) !important;
+}
+
+#surveyApp .hero-sub {
+    color: rgba(248, 244, 236, 0.9) !important;
+    font-weight: 500;
+}
+
+#surveyApp .step-title {
+    color: #fff9e8 !important;
+    font-size: clamp(1.75rem, 3.3vw, 2.45rem);
+    text-shadow: 0 9px 24px rgba(0, 0, 0, 0.28);
+}
+
+#surveyApp .step-subtitle {
+    max-width: 680px;
+    color: rgba(248, 244, 236, 0.88) !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+#surveyApp .q-label {
+    color: #f4dfa0 !important;
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+#surveyApp .q-label .q-num {
+    color: #0b3323 !important;
+    background: linear-gradient(135deg, #f1da8a, var(--survey-gold-deep)) !important;
+    box-shadow: 0 5px 14px rgba(201, 168, 76, 0.24);
+}
+
+#surveyApp .q-hint,
+#surveyApp .range-labels {
+    color: rgba(248, 244, 236, 0.9) !important;
+    font-weight: 600;
+}
+
+#surveyApp .choice-card,
+#surveyApp .tag-pill,
+#surveyApp .scale-btn,
+#surveyApp .survey-input {
+    color: var(--survey-forest) !important;
+    border-color: rgba(201, 168, 76, 0.42) !important;
+    background: linear-gradient(145deg, #fffaf0, var(--survey-cream)) !important;
+    box-shadow: 0 9px 24px rgba(6, 31, 22, 0.14);
+}
+
+#surveyApp .choice-card {
+    min-height: 76px;
+    border-radius: 14px;
+    padding: 1rem 1.05rem;
+}
+
+#surveyApp .choice-title {
+    color: var(--survey-forest) !important;
+    font-size: 0.91rem;
+    font-weight: 750;
+}
+
+#surveyApp .choice-desc {
+    color: var(--survey-olive) !important;
+    font-size: 0.79rem;
+    font-weight: 500;
+}
+
+#surveyApp .choice-check {
+    color: transparent;
+    border-color: rgba(45, 123, 82, 0.38) !important;
+    background: var(--survey-cream-soft) !important;
+}
+
+#surveyApp .choice-opt:hover .choice-card,
+#surveyApp .tag-opt:hover .tag-pill,
+#surveyApp .scale-opt:hover .scale-btn {
+    border-color: var(--survey-gold) !important;
+    background: #fffdf5 !important;
+    box-shadow: 0 13px 28px rgba(6, 31, 22, 0.2);
+    transform: translateY(-2px);
+}
+
+#surveyApp .choice-opt input:focus-visible + .choice-card,
+#surveyApp .tag-opt input:focus-visible + .tag-pill,
+#surveyApp .scale-opt input:focus-visible + .scale-btn {
+    outline: 3px solid rgba(232, 201, 111, 0.38);
+    outline-offset: 3px;
+}
+
+#surveyApp .choice-opt input:checked + .choice-card,
+#surveyApp .tag-opt input:checked + .tag-pill {
+    color: #123322 !important;
+    border-color: var(--survey-sage) !important;
+    background: linear-gradient(145deg, #edf7e9, #f7efce) !important;
+    box-shadow: 0 0 0 3px rgba(232, 201, 111, 0.18), 0 13px 28px rgba(6, 31, 22, 0.2);
+}
+
+#surveyApp .choice-opt input:checked + .choice-card .choice-check {
+    color: #ffffff !important;
+    border-color: var(--survey-green) !important;
+    background: var(--survey-green) !important;
+}
+
+#surveyApp .tag-pill {
+    color: #294a34 !important;
+    font-weight: 650;
+}
+
+#surveyApp .scale-opt input:checked + .scale-btn {
+    color: #ffffff !important;
+    border-color: var(--survey-green) !important;
+    background: var(--survey-green) !important;
+}
+
+#surveyApp .survey-input::placeholder {
+    color: #626e64 !important;
+    opacity: 1;
+}
+
+#surveyApp .survey-input:focus {
+    border-color: var(--survey-gold) !important;
+    box-shadow: 0 0 0 4px rgba(232, 201, 111, 0.2), 0 10px 24px rgba(6, 31, 22, 0.16) !important;
+}
+
+#surveyApp .q-divider {
+    border-top-color: rgba(232, 201, 111, 0.28) !important;
+}
+
+#surveyApp .step-label {
+    color: rgba(248, 244, 236, 0.9) !important;
+    font-weight: 700;
+}
+
+#surveyApp .step-label.active {
+    color: #fff9e8 !important;
+}
+
+#surveyApp .step-label.done {
+    color: #dcebdc !important;
+}
+
+#surveyApp .step-desc {
+    color: rgba(248, 244, 236, 0.88) !important;
+}
+
+#surveyApp .step-desc.active {
+    color: rgba(248, 244, 236, 0.94) !important;
+}
+
+#surveyApp .step-desc.done {
+    color: rgba(220, 235, 220, 0.9) !important;
+}
+
+#surveyApp .step-dot {
+    color: rgba(248, 244, 236, 0.92) !important;
+    border-color: rgba(248, 244, 236, 0.42) !important;
+    background: rgba(6, 31, 22, 0.2);
+}
+
+#surveyApp .step-dot.active {
+    color: #0b3323 !important;
+    border-color: var(--survey-gold) !important;
+    background: var(--survey-gold) !important;
+}
+
+#surveyApp .step-dot.done {
+    color: #123322 !important;
+    border-color: var(--survey-sage) !important;
+    background: var(--survey-sage) !important;
+}
+
+#surveyApp .left-footer {
+    color: rgba(248, 244, 236, 0.9) !important;
+    font-weight: 600;
+}
+
+#surveyApp .validation-error {
+    color: #6f281b !important;
+    border-color: #d98d65 !important;
+    background: #fff0df !important;
+    box-shadow: 0 8px 22px rgba(6, 31, 22, 0.14);
+    font-weight: 700;
+}
+
+#surveyApp .alert-success {
+    color: #174c34 !important;
+    border: 1px solid rgba(149, 213, 178, 0.7) !important;
+    border-radius: 13px !important;
+    background: #eaf6e8 !important;
+    box-shadow: 0 10px 26px rgba(6, 31, 22, 0.16);
+    font-weight: 700;
+}
+
+#surveyApp .data-note {
+    display: flex;
+    width: min(100%, 980px);
+    margin: 1.6rem auto 0;
+    padding: 0.85rem 1rem;
+    gap: 0.6rem;
+    align-items: flex-start;
+    color: rgba(248, 244, 236, 0.92) !important;
+    border: 1px solid rgba(232, 201, 111, 0.28);
+    border-radius: 13px;
+    background: rgba(6, 31, 22, 0.28);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+#surveyApp .btn-back {
+    color: #fff4d2 !important;
+    border-color: rgba(232, 201, 111, 0.58) !important;
+    background: rgba(6, 31, 22, 0.2) !important;
+}
+
+#surveyApp .btn-back:hover {
+    color: #123322 !important;
+    background: var(--survey-gold) !important;
+}
+
+#surveyApp .btn-next {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #378d61, #174c34) !important;
+    box-shadow: 0 8px 22px rgba(6, 31, 22, 0.28);
+}
+
+#surveyApp .btn-skip {
+    color: rgba(248, 244, 236, 0.92) !important;
+}
+
+#surveyApp .btn-skip:hover {
+    color: var(--survey-gold) !important;
+}
+
+#surveyApp .btn-next:disabled,
+#surveyApp .btn-next.is-action-disabled {
+    color: #617363 !important;
+    border: 1px solid rgba(149, 181, 144, 0.55) !important;
+    background: linear-gradient(135deg, #dce7d8, #e9e4cf) !important;
+    box-shadow: none !important;
+    opacity: 0.7 !important;
+}
+
+@media (max-width: 960px) {
+    #surveyApp .right-panel {
+        padding: 1.5rem !important;
+    }
+
+    #surveyApp .survey-body {
+        padding: 0 !important;
+    }
+}
+
+@media (max-width: 620px) {
+    #surveyApp .right-panel {
+        padding: 1.2rem 1rem 2rem !important;
+    }
+
+    #surveyApp .choice-grid,
+    #surveyApp .choice-grid.cols-3 {
+        grid-template-columns: 1fr;
+    }
+
+    #surveyApp .choice-card {
+        min-height: 70px;
+    }
+
+    #surveyApp .nav-row {
+        align-items: stretch;
+    }
+}

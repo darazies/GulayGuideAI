@@ -1,0 +1,164 @@
+/* Shared GulayGuideAI action button system. */
+:root {
+    --button-green: #1f6b45;
+    --button-green-deep: #174c34;
+    --button-green-hover: #2d7b52;
+    --button-gold: #e8c96f;
+    --button-cream: #fff8e7;
+    --button-cream-soft: #f3edda;
+    --button-danger: #a94f38;
+    --button-danger-hover: #873b2b;
+}
+
+:where(
+    .btn, .btn-primary, .btn-secondary, .btn-danger, .btn-save, .btn-discard,
+    .btn-logout, .btn-reset, .btn-recommendation, .btn-weather-action,
+    .schedule-btn, .view-btn, .back-btn, .btn-back, .btn-next, .btn-skip
+) {
+    min-height: 42px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.68rem 1rem !important;
+    border-radius: 11px !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 0.875rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    text-align: center;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease, border-color .2s ease,
+        box-shadow .2s ease, transform .2s ease, opacity .2s ease;
+}
+
+:where(.btn-primary, .btn-save, .btn-next, .schedule-btn, .btn-recommendation.primary) {
+    color: #fff !important;
+    border: 1px solid var(--button-green) !important;
+    background: linear-gradient(135deg, var(--button-green-hover), var(--button-green-deep)) !important;
+    box-shadow: 0 6px 16px rgba(23, 76, 52, .22) !important;
+}
+
+:where(.btn-primary, .btn-save, .btn-next, .schedule-btn, .btn-recommendation.primary):hover:not(:disabled) {
+    color: #fff !important;
+    background: linear-gradient(135deg, #378d61, #1f5c40) !important;
+    box-shadow: 0 9px 22px rgba(23, 76, 52, .3) !important;
+    transform: translateY(-1px);
+}
+
+:where(.btn-secondary, .btn-discard, .view-btn, .btn-recommendation.secondary, .btn-weather-action.secondary) {
+    color: var(--button-green-deep) !important;
+    border: 1px solid rgba(31, 107, 69, .32) !important;
+    background: linear-gradient(145deg, #fffaf0, var(--button-cream-soft)) !important;
+    box-shadow: 0 5px 14px rgba(6, 31, 22, .1) !important;
+}
+
+:where(.btn-secondary, .btn-discard, .view-btn, .btn-recommendation.secondary, .btn-weather-action.secondary):hover:not(:disabled) {
+    color: #0b3323 !important;
+    border-color: var(--button-gold) !important;
+    background: var(--button-cream) !important;
+    box-shadow: 0 8px 20px rgba(6, 31, 22, .16) !important;
+    transform: translateY(-1px);
+}
+
+:where(.btn-danger, .btn-logout) {
+    color: #fff !important;
+    border: 1px solid var(--button-danger) !important;
+    background: linear-gradient(135deg, #bd654b, var(--button-danger)) !important;
+    box-shadow: 0 6px 16px rgba(135, 59, 43, .2) !important;
+}
+
+:where(.btn-danger, .btn-logout):hover:not(:disabled) {
+    color: #fff !important;
+    background: linear-gradient(135deg, #a94f38, var(--button-danger-hover)) !important;
+    box-shadow: 0 9px 22px rgba(135, 59, 43, .28) !important;
+    transform: translateY(-1px);
+}
+
+:where(.back-btn, .btn-back) {
+    min-width: 112px;
+    color: #fff4d2 !important;
+    border: 1px solid rgba(232, 201, 111, .62) !important;
+    background: rgba(6, 31, 22, .34) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .14) !important;
+    white-space: nowrap;
+}
+
+:where(.back-btn, .btn-back):hover:not(:disabled) {
+    color: #123322 !important;
+    border-color: var(--button-gold) !important;
+    background: linear-gradient(135deg, #f1da8a, #c9a84c) !important;
+    box-shadow: 0 9px 22px rgba(201, 168, 76, .24) !important;
+    transform: translateY(-1px);
+}
+
+html body #sidebarToggle.btn-toggle,
+html body #scheduleDetailSidebarToggle.btn-toggle,
+html body .wrapper .btn-toggle {
+    width: 56px !important;
+    height: 56px !important;
+    min-width: 56px !important;
+    min-height: 56px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 2px solid #d4b15a !important;
+    color: #2f5d42 !important;
+    background: #f8f0d8 !important;
+    box-shadow: 0 12px 28px rgba(6, 31, 22, .28) !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    text-shadow: none !important;
+}
+
+html body #sidebarToggle.btn-toggle:hover,
+html body #scheduleDetailSidebarToggle.btn-toggle:hover,
+html body .wrapper .btn-toggle:hover {
+    color: #234b36 !important;
+    background: #fff6dc !important;
+    border-color: #c9a84c !important;
+    box-shadow: 0 14px 32px rgba(6, 31, 22, .34) !important;
+    transform: translateY(-1px) !important;
+}
+
+html body #sidebarToggle.btn-toggle:active,
+html body #scheduleDetailSidebarToggle.btn-toggle:active,
+html body .wrapper .btn-toggle:active {
+    transform: scale(.96) !important;
+    box-shadow: 0 8px 20px rgba(6, 31, 22, .24) !important;
+}
+
+:where(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-save, .btn-discard,
+    .btn-logout, .btn-reset, .btn-recommendation, .btn-weather-action,
+    .schedule-btn, .view-btn, .back-btn, .btn-back, .btn-next):focus-visible {
+    outline: 3px solid rgba(232, 201, 111, .45) !important;
+    outline-offset: 3px;
+}
+
+:where(button, input[type="submit"], input[type="button"], .btn)[disabled],
+:where(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-save, .btn-discard,
+    .btn-logout, .btn-reset, .btn-recommendation, .schedule-btn, .view-btn)[aria-disabled="true"] {
+    color: #617363 !important;
+    border-color: rgba(149, 181, 144, .58) !important;
+    background: linear-gradient(135deg, #dce7d8, #e9e4cf) !important;
+    box-shadow: none !important;
+    opacity: .68 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+}
+
+@media (max-width: 520px) {
+    :where(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-save, .btn-discard,
+        .btn-logout, .btn-reset, .btn-recommendation, .btn-weather-action,
+        .schedule-btn, .view-btn, .back-btn, .btn-back, .btn-next) {
+        min-height: 44px;
+        padding: .72rem .9rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(button, .btn, .back-btn) { transition: none !important; }
+}

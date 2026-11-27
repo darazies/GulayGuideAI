@@ -1,0 +1,1602 @@
+/* ═══════════════════════════════════════════════════════════════════
+   PLANTING RECOMMENDATION PAGE - RESPONSIVE STYLES
+   Matches About Us page design language with green-gold branding
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  --green-deep: #1a3a2a;
+  --green-mid: #2d6a4f;
+  --green-fresh: #52b788;
+  --green-light: #95d5b2;
+  --gold: #c9a84c;
+  --gold-light: #e8c96f;
+  --cream: #f8f4ec;
+  --text-dark: #1a2e1f;
+  --text-muted: #6b7f6e;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   LAYOUT & SPACING
+   ───────────────────────────────────────────────────────────────── */
+
+#dashboardApp .right-panel {
+  align-items: stretch;
+  padding: 3rem 1.5rem 5rem !important;
+  background: var(--cream);
+}
+
+#dashboardApp .right-panel > main {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+#dashboardApp .page-header {
+  margin-bottom: 2.5rem;
+  padding: 0 1rem;
+}
+
+#dashboardApp .page-header > div {
+  width: 100%;
+}
+
+#dashboardApp .page-header h1 {
+  color: var(--text-dark);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 42px);
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+}
+
+#dashboardApp .page-header p {
+  color: var(--text-muted);
+  font-size: clamp(14px, 2vw, 16px);
+  line-height: 1.6;
+  max-width: 900px;
+  margin: 0.5rem auto 0;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SECTIONS
+   ───────────────────────────────────────────────────────────────── */
+
+#dashboardApp .section-block {
+  margin: 0 auto 3rem;
+  max-width: 1300px;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+#dashboardApp .section-block:last-of-type {
+  margin-bottom: 4rem;
+}
+
+#dashboardApp .section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+#dashboardApp .section-header h2 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  color: var(--text-dark);
+  font-family: 'Playfair Display', serif;
+  width: 100%;
+}
+
+#dashboardApp .section-description {
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: clamp(14px, 1.5vw, 16px);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ADVICE SUMMARY CARDS
+   ───────────────────────────────────────────────────────────────── */
+
+#dashboardApp .advice-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem auto;
+  max-width: 1300px;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+#dashboardApp .summary-card {
+  background: linear-gradient(180deg, rgba(232, 201, 111, 0.08) 0%, rgba(248, 244, 236, 0.5) 100%);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 18px;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  box-shadow: 0 8px 20px rgba(26, 56, 40, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#dashboardApp .summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(26, 56, 40, 0.1);
+}
+
+#dashboardApp .summary-card h3 {
+  margin: 0 0 0.75rem 0;
+  font-size: clamp(14px, 2vw, 16px);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+}
+
+#dashboardApp .summary-card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: clamp(13px, 1.5vw, 14px);
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   WEATHER WIDGET
+   ───────────────────────────────────────────────────────────────── */
+
+.weather-widget {
+  background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+  color: #ffffff;
+  border-radius: 22px;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  margin: 2rem auto;
+  box-shadow: 0 12px 36px rgba(26, 56, 40, 0.18);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1300px;
+  align-items: center;
+  overflow: visible;
+}
+
+.weather-widget.success {
+  background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 100%);
+}
+
+.weather-widget.error {
+  background: linear-gradient(135deg, #f5f1e8 0%, #ede8da 100%);
+  color: var(--text-dark);
+  border: 1px solid #e0d9cc;
+}
+
+/* Weather Info */
+.weather-info {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  flex: 1;
+  min-width: 0;
+}
+
+.weather-icon {
+  font-size: clamp(2.5rem, 4vw, 3rem);
+  line-height: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+}
+
+.weather-data {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.weather-city {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  font-weight: 700;
+  opacity: 0.95;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weather-temp {
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.weather-condition,
+.weather-details {
+  font-size: clamp(0.8rem, 1.2vw, 0.9rem);
+  opacity: 0.9;
+}
+
+/* Weather Badges */
+.weather-badges {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: auto;
+}
+
+.weather-badge {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+/* Weather Actions */
+.weather-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: auto;
+}
+
+.btn-weather-action {
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.btn-weather-action:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-weather-action.primary {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--text-dark);
+  border-color: transparent;
+}
+
+.btn-weather-action.primary:hover {
+  box-shadow: 0 6px 16px rgba(232, 201, 111, 0.25);
+}
+
+/* Mobile Weather Widget */
+@media (max-width: 768px) {
+  .weather-widget {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .weather-badges {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  
+  .weather-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   GRID LAYOUTS
+   ───────────────────────────────────────────────────────────────── */
+
+.weather-recommendations-grid,
+.plant-care-grid,
+.tips-grid,
+.plant-now-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   RECOMMENDATION CARDS
+   ───────────────────────────────────────────────────────────────── */
+
+.recommendation-card {
+  background: #ffffff;
+  border: 1px solid #e8e3d8;
+  border-radius: 20px;
+  padding: clamp(1.25rem, 2vw, 1.5rem);
+  box-shadow: 0 8px 24px rgba(26, 56, 40, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.2s ease;
+  overflow: hidden;
+  height: 100%;
+}
+
+.recommendation-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(26, 56, 40, 0.12);
+  border-color: #ddd5c8;
+}
+
+.recommendation-header {
+  display: grid;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.recommendation-score {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: linear-gradient(135deg, var(--green-fresh), var(--green-mid));
+  color: #ffffff;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(26, 56, 40, 0.2);
+}
+
+.recommendation-score.medium {
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+}
+
+.recommendation-score.low {
+  background: linear-gradient(135deg, #f44336, #c62828);
+}
+
+.cat-badge {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: fit-content;
+  margin-bottom: 0.5rem;
+}
+
+.cat-badge.b-leafy { background: rgba(82, 183, 136, 0.15); color: #1b6b3d; }
+.cat-badge.b-root { background: rgba(230, 126, 34, 0.15); color: #c0392b; }
+.cat-badge.b-legume { background: rgba(155, 89, 182, 0.15); color: #6c3483; }
+.cat-badge.b-fruit { background: rgba(231, 76, 60, 0.15); color: #922b21; }
+.cat-badge.b-tuber { background: rgba(230, 126, 34, 0.15); color: #a93a2a; }
+.cat-badge.b-cabbage { background: rgba(46, 204, 113, 0.15); color: #196f3d; }
+.cat-badge.b-herb { background: rgba(149, 213, 178, 0.15); color: #0b3323; }
+
+.recommendation-plant-name {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0;
+  line-height: 1.3;
+  padding-right: 60px;
+}
+
+.recommendation-category {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.recommendation-reasons,
+.recommendation-warnings {
+  padding: 0.75rem 0;
+  border-top: 1px solid #f0ede8;
+}
+
+.recommendation-reasons-title,
+.recommendation-warnings-title {
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.reason-list,
+.warning-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: none;
+}
+
+.reason-item,
+.warning-item {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.recommendation-footer {
+  margin-top: auto;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   BUTTONS
+   ───────────────────────────────────────────────────────────────── */
+
+.btn-recommendation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.7rem, 1.5vw, 0.9rem) clamp(0.9rem, 1.5vw, 1.2rem);
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 120px;
+}
+
+.btn-recommendation.primary {
+  background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.25);
+}
+
+.btn-recommendation.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(45, 106, 79, 0.35);
+}
+
+.btn-recommendation.secondary {
+  background: #f0f7f0;
+  color: var(--green-mid);
+  border: 1.5px solid #d0e8d8;
+}
+
+.btn-recommendation.secondary:hover {
+  background: #e8f5e9;
+  border-color: #b8dcc8;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   PLANT ADVICE CARD
+   ───────────────────────────────────────────────────────────────── */
+
+.plant-advice-card {
+  background: #ffffff;
+  border: 1px solid #e8e3d8;
+  border-radius: 18px;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+  box-shadow: 0 8px 20px rgba(26, 56, 40, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.plant-advice-card h3 {
+  margin: 0;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   PLANT NOW CARD
+   ───────────────────────────────────────────────────────────────── */
+
+.plant-now-card {
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(26, 56, 40, 0.08);
+  border: 1px solid #e8e3d8;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.plant-now-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(26, 56, 40, 0.12);
+}
+
+.plant-now-card .plant-header {
+  background: linear-gradient(180deg, rgba(232, 201, 111, 0.08) 0%, rgba(248, 244, 236, 0.3) 100%);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid #f0ede8;
+  flex-wrap: wrap;
+}
+
+.plant-now-card .plant-score {
+  background: linear-gradient(135deg, var(--green-fresh), var(--green-mid));
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(45, 106, 79, 0.25);
+  flex-shrink: 0;
+}
+
+.plant-now-card .plant-section {
+  padding: clamp(0.75rem, 1.5vw, 1rem) 0;
+  margin-bottom: 0.75rem;
+}
+
+.plant-now-card .plant-section:last-child {
+  margin-bottom: 0;
+}
+
+.plant-now-card .plant-section-title {
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.4rem;
+  font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+}
+
+.plant-now-card .plant-section-content {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: clamp(0.8rem, 1.1vw, 0.9rem);
+}
+
+.plant-now-card .plant-footer {
+  padding: clamp(1rem, 1.5vw, 1.25rem);
+  background: #f9f8f6;
+  border-top: 1px solid #f0ede8;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   NO RESULTS MESSAGE
+   ───────────────────────────────────────────────────────────────── */
+
+.no-results {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.no-results p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.no-results a {
+  color: var(--green-mid);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.no-results a:hover {
+  text-decoration: underline;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   NOTIFICATIONS
+   ───────────────────────────────────────────────────────────────── */
+
+.notification {
+  max-width: 1300px;
+  margin: 0 auto 2rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: 14px;
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  line-height: 1.6;
+}
+
+.notification.success {
+  background: #e8f5e9;
+  border: 1px solid #c8e6c9;
+  color: #1b5e20;
+}
+
+.notification.error {
+  background: #ffebee;
+  border: 1px solid #ffcdd2;
+  color: #c62828;
+}
+
+.notification a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.notification a:hover {
+  text-decoration: underline;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   TIPS SECTION
+   ───────────────────────────────────────────────────────────────── */
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   RESPONSIVE DESIGN
+   ───────────────────────────────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  #dashboardApp .right-panel {
+    padding: 2.5rem 1.25rem 4rem !important;
+  }
+
+  .weather-recommendations-grid,
+  .plant-care-grid,
+  .tips-grid,
+  .plant-now-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  #dashboardApp .right-panel {
+    padding: 2rem 1rem 3.5rem !important;
+  }
+
+  #dashboardApp .page-header h1 {
+    font-size: 28px;
+  }
+
+  .weather-recommendations-grid,
+  .plant-care-grid,
+  .tips-grid,
+  .plant-now-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .recommendation-card,
+  .plant-advice-card,
+  .plant-now-card {
+    padding: 1.25rem;
+  }
+
+  .recommendation-plant-name {
+    padding-right: 50px;
+  }
+
+  .btn-recommendation {
+    flex: 1;
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  #dashboardApp .right-panel {
+    padding: 1.5rem 0.75rem 3rem !important;
+  }
+
+  #dashboardApp .page-header {
+    padding: 0 0.75rem;
+  }
+
+  #dashboardApp .section-block {
+    padding: 0 0.75rem;
+  }
+
+  #dashboardApp .advice-summary {
+    padding: 0 0.75rem;
+  }
+
+  .weather-widget {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .recommendation-card,
+  .plant-advice-card,
+  .plant-now-card {
+    padding: 1rem;
+  }
+
+  .btn-recommendation {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ============================================================
+   Plant Catalog-aligned card and readability pass
+   Kept at the end intentionally to unify legacy/inline styling.
+   ============================================================ */
+
+#dashboardApp {
+  --pr-surface: #fffdf7;
+  --pr-surface-soft: #f6f2e8;
+  --pr-text: #123322;
+  --pr-muted: #526755;
+  --pr-border: rgba(15, 81, 50, 0.18);
+  --pr-gold-border: rgba(201, 168, 76, 0.34);
+  --pr-shadow: 0 16px 36px rgba(6, 31, 22, 0.1);
+  --pr-shadow-hover: 0 22px 46px rgba(6, 31, 22, 0.16);
+  --cat-accent: #95d5b2;
+  --cat-bg: #dff3e5;
+  --cat-ink: #1d6337;
+}
+
+#dashboardApp .right-panel {
+  min-width: 0;
+  overflow: visible;
+  background:
+    radial-gradient(circle at 8% 2%, rgba(232, 201, 111, 0.14), transparent 25%),
+    radial-gradient(circle at 92% 10%, rgba(149, 213, 178, 0.14), transparent 28%),
+    linear-gradient(160deg, #f8f4ec 0%, #f3efe6 52%, #edf3eb 100%);
+}
+
+#dashboardApp .page-header,
+#dashboardApp .advice-summary,
+#dashboardApp .weather-widget,
+#dashboardApp .section-block,
+#dashboardApp .notification,
+#dashboardApp .no-results {
+  width: min(100%, 1280px);
+  box-sizing: border-box;
+}
+
+#dashboardApp .page-header {
+  margin: 0 auto clamp(1.75rem, 4vw, 2.75rem);
+  padding: 0;
+  text-align: center;
+}
+
+#dashboardApp .page-header h1 {
+  color: var(--pr-text);
+  line-height: 1.15;
+}
+
+#dashboardApp .page-header p,
+#dashboardApp .section-description {
+  color: var(--pr-muted);
+}
+
+#dashboardApp .section-block {
+  margin: 0 auto clamp(2.75rem, 6vw, 4.5rem);
+  padding: 0;
+}
+
+#dashboardApp .section-header {
+  gap: 0.65rem;
+  margin-bottom: 0.8rem;
+}
+
+#dashboardApp .section-header h2 {
+  color: var(--pr-text);
+  line-height: 1.2;
+}
+
+#dashboardApp .section-header > span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0.35rem 0.8rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(6, 31, 22, 0.1);
+  line-height: 1.2;
+}
+
+#dashboardApp .section-description {
+  margin-bottom: 1.6rem;
+  text-align: center;
+}
+
+#dashboardApp .advice-summary,
+#dashboardApp .weather-recommendations-grid,
+#dashboardApp .plant-care-grid,
+#dashboardApp .tips-grid,
+#dashboardApp .plant-now-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: clamp(1rem, 2vw, 1.4rem);
+  align-items: stretch;
+}
+
+#dashboardApp .advice-summary {
+  margin: 0 auto clamp(1.5rem, 4vw, 2.5rem);
+  padding: 0;
+}
+
+#dashboardApp .summary-card,
+#dashboardApp .recommendation-card,
+#dashboardApp .plant-advice-card,
+#dashboardApp .tips-grid > div,
+#dashboardApp .plant-now-card {
+  position: relative;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--cat-accent) 28%, var(--pr-border));
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--pr-surface) 100%);
+  box-shadow: var(--pr-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#dashboardApp .summary-card::before,
+#dashboardApp .recommendation-card::before,
+#dashboardApp .plant-advice-card::before,
+#dashboardApp .tips-grid > div::before,
+#dashboardApp .plant-now-card::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(90deg, var(--cat-accent), #e8c96f);
+}
+
+#dashboardApp .summary-card:hover,
+#dashboardApp .recommendation-card:hover,
+#dashboardApp .plant-advice-card:hover,
+#dashboardApp .tips-grid > div:hover,
+#dashboardApp .plant-now-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--cat-accent) 52%, var(--pr-border));
+  box-shadow: var(--pr-shadow-hover);
+}
+
+#dashboardApp .summary-card {
+  justify-content: flex-start;
+  padding: 1.2rem;
+}
+
+#dashboardApp .summary-card h3 {
+  margin-bottom: 0.45rem;
+  color: #1f6b45;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#dashboardApp .summary-card p {
+  color: var(--pr-text);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#dashboardApp .recommendation-card,
+#dashboardApp .plant-advice-card {
+  padding: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+#dashboardApp .recommendation-card {
+  gap: 1rem;
+}
+
+#dashboardApp .recommendation-header {
+  min-height: 74px;
+  padding-right: 4.25rem;
+}
+
+#dashboardApp .recommendation-score {
+  top: 0;
+  right: 0;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  color: #fff;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(6, 31, 22, 0.2);
+}
+
+#dashboardApp .recommendation-plant-name {
+  padding-right: 0;
+  color: var(--pr-text) !important;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#dashboardApp .cat-badge {
+  max-width: 100%;
+  margin-bottom: 0.65rem;
+  padding: 0.35rem 0.7rem;
+  white-space: normal;
+  line-height: 1.25;
+  color: var(--cat-ink) !important;
+  background: var(--cat-bg) !important;
+  border: 1px solid color-mix(in srgb, var(--cat-accent) 45%, transparent);
+}
+
+#dashboardApp .b-leafy { --cat-accent: #72b68b; --cat-bg: #dff3e5; --cat-ink: #1d6337; }
+#dashboardApp .b-root { --cat-accent: #d9a441; --cat-bg: #ffedc4; --cat-ink: #8a4d00; }
+#dashboardApp .b-legume { --cat-accent: #b58a5a; --cat-bg: #ead8c2; --cat-ink: #674117; }
+#dashboardApp .b-fruit { --cat-accent: #d87978; --cat-bg: #f9d6dc; --cat-ink: #8a1f45; }
+#dashboardApp .b-tuber { --cat-accent: #d98a43; --cat-bg: #ffe4c7; --cat-ink: #934b00; }
+#dashboardApp .b-cabbage { --cat-accent: #72b68b; --cat-bg: #d9efe1; --cat-ink: #225f3b; }
+#dashboardApp .b-herb { --cat-accent: #7fb069; --cat-bg: #e7f3d7; --cat-ink: #3f6617; }
+
+#dashboardApp .recommendation-card:has(.b-leafy),
+#dashboardApp .plant-now-card:has(.b-leafy) { --cat-accent: #72b68b; }
+#dashboardApp .recommendation-card:has(.b-root),
+#dashboardApp .plant-now-card:has(.b-root) { --cat-accent: #d9a441; }
+#dashboardApp .recommendation-card:has(.b-legume),
+#dashboardApp .plant-now-card:has(.b-legume) { --cat-accent: #b58a5a; }
+#dashboardApp .recommendation-card:has(.b-fruit),
+#dashboardApp .plant-now-card:has(.b-fruit) { --cat-accent: #d87978; }
+#dashboardApp .recommendation-card:has(.b-tuber),
+#dashboardApp .plant-now-card:has(.b-tuber) { --cat-accent: #d98a43; }
+#dashboardApp .recommendation-card:has(.b-cabbage),
+#dashboardApp .plant-now-card:has(.b-cabbage) { --cat-accent: #72b68b; }
+#dashboardApp .recommendation-card:has(.b-herb),
+#dashboardApp .plant-now-card:has(.b-herb) { --cat-accent: #7fb069; }
+
+#dashboardApp .recommendation-reasons,
+#dashboardApp .recommendation-warnings {
+  padding: 0.9rem 0 0;
+  border-top-color: rgba(15, 81, 50, 0.12);
+}
+
+#dashboardApp .recommendation-reasons-title,
+#dashboardApp .recommendation-warnings-title {
+  color: var(--pr-text);
+  font-size: 0.94rem;
+}
+
+#dashboardApp .reason-list,
+#dashboardApp .warning-list {
+  gap: 0.55rem;
+  padding-left: 0;
+}
+
+#dashboardApp .reason-item,
+#dashboardApp .warning-item {
+  position: relative;
+  padding-left: 1rem;
+  color: #405746;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#dashboardApp .reason-item::before,
+#dashboardApp .warning-item::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #52a675;
+}
+
+#dashboardApp .warning-item::before {
+  background: #d99023;
+}
+
+#dashboardApp .recommendation-footer {
+  align-items: stretch;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+}
+
+#dashboardApp .recommendation-footer form {
+  display: flex;
+  flex: 1 1 150px;
+  margin: 0 !important;
+}
+
+#dashboardApp .recommendation-footer .btn-recommendation {
+  width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+#dashboardApp .plant-advice-card h3 {
+  margin: 0 0 0.85rem;
+  color: var(--pr-text);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#dashboardApp .plant-advice-card > div {
+  margin-bottom: 0.8rem !important;
+  padding-bottom: 0.8rem !important;
+  border-color: rgba(15, 81, 50, 0.12) !important;
+}
+
+#dashboardApp .plant-advice-card > div:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: 0 !important;
+}
+
+#dashboardApp .plant-advice-card > div > div:first-child {
+  color: #1f6b45 !important;
+}
+
+#dashboardApp .plant-advice-card > div > div:last-child {
+  color: #405746 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.6 !important;
+  overflow-wrap: anywhere;
+}
+
+#dashboardApp .tips-grid > div {
+  padding: 1.3rem !important;
+  border-left: 1px solid var(--pr-gold-border) !important;
+  background: linear-gradient(180deg, #fffef9 0%, #fff8df 100%) !important;
+  --cat-accent: #d9a441;
+}
+
+#dashboardApp .tips-grid > div > div {
+  gap: 0.9rem !important;
+}
+
+#dashboardApp .tips-grid > div > div > div:first-child {
+  flex: 0 0 auto;
+  font-size: 1.65rem !important;
+  line-height: 1;
+}
+
+#dashboardApp .tips-grid > div > div > div:last-child {
+  min-width: 0;
+}
+
+#dashboardApp .tips-grid > div > div > div:last-child > div:first-child {
+  color: var(--pr-text) !important;
+  font-size: 0.96rem;
+  line-height: 1.35;
+}
+
+#dashboardApp .tips-grid > div > div > div:last-child > div:last-child {
+  color: #405746 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.6 !important;
+  overflow-wrap: anywhere;
+}
+
+#dashboardApp .plant-now-card {
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+#dashboardApp .plant-now-card .plant-header {
+  padding: 1.3rem !important;
+  border-bottom: 1px solid rgba(15, 81, 50, 0.12);
+  border-radius: 18px 18px 0 0 !important;
+  background: linear-gradient(135deg, var(--cat-bg, #edf5ec) 0%, #fffdf7 100%);
+}
+
+#dashboardApp .plant-now-card .plant-header > div {
+  width: 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+#dashboardApp .plant-now-card .plant-header > div > div:first-child {
+  min-width: 0;
+}
+
+#dashboardApp .plant-now-card .plant-score {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+}
+
+#dashboardApp .plant-now-card > div:nth-child(2) {
+  padding: 1.3rem !important;
+}
+
+#dashboardApp .plant-now-card > div:nth-child(2) > div {
+  margin-bottom: 1rem !important;
+  padding: 0;
+}
+
+#dashboardApp .plant-now-card > div:nth-child(2) > div[style*="background"] {
+  padding: 0.9rem !important;
+  border: 1px solid rgba(15, 81, 50, 0.12);
+  border-radius: 10px !important;
+  background: var(--pr-surface-soft) !important;
+}
+
+#dashboardApp .plant-now-card > div:nth-child(2) > div[style*="#fff3e0"] {
+  border-color: rgba(217, 144, 35, 0.35) !important;
+  border-left: 4px solid #d99023 !important;
+  background: #fff5df !important;
+}
+
+#dashboardApp .plant-now-card li,
+#dashboardApp .plant-now-card > div:nth-child(2) > div > div:last-child {
+  color: #405746 !important;
+  font-size: 0.88rem !important;
+  line-height: 1.6 !important;
+  overflow-wrap: anywhere;
+}
+
+#dashboardApp .plant-now-card .plant-footer {
+  margin-top: auto;
+  padding: 1rem 1.3rem;
+  background: #f6f2e8;
+}
+
+#dashboardApp .weather-widget {
+  margin: 0 auto clamp(2.75rem, 6vw, 4rem);
+  border: 1px solid rgba(232, 201, 111, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 18px 42px rgba(6, 31, 22, 0.18);
+}
+
+#dashboardApp .weather-info,
+#dashboardApp .weather-data,
+#dashboardApp .weather-actions {
+  min-width: 0;
+}
+
+#dashboardApp .weather-city,
+#dashboardApp .weather-temp,
+#dashboardApp .weather-condition,
+#dashboardApp .weather-details {
+  overflow-wrap: anywhere;
+}
+
+#dashboardApp .weather-widget.success .weather-city,
+#dashboardApp .weather-widget.success .weather-temp,
+#dashboardApp .weather-widget.success .weather-condition,
+#dashboardApp .weather-widget.success .weather-details {
+  color: #fff;
+}
+
+#dashboardApp .weather-widget.error .btn-weather-action {
+  color: #fff;
+}
+
+#dashboardApp .notification,
+#dashboardApp .no-results {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (max-width: 900px) {
+  #dashboardApp .weather-widget {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  #dashboardApp .weather-badges,
+  #dashboardApp .weather-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  #dashboardApp .right-panel {
+    padding: 1.5rem 1rem 3rem !important;
+  }
+
+  #dashboardApp .advice-summary,
+  #dashboardApp .weather-recommendations-grid,
+  #dashboardApp .plant-care-grid,
+  #dashboardApp .tips-grid,
+  #dashboardApp .plant-now-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #dashboardApp .recommendation-card,
+  #dashboardApp .plant-advice-card {
+    padding: 1.1rem;
+  }
+
+  #dashboardApp .recommendation-header {
+    padding-right: 3.75rem;
+  }
+
+  #dashboardApp .recommendation-score,
+  #dashboardApp .plant-now-card .plant-score {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    font-size: 1rem;
+  }
+
+  #dashboardApp .recommendation-footer,
+  #dashboardApp .plant-now-card .plant-footer {
+    flex-direction: column;
+  }
+
+  #dashboardApp .recommendation-footer > a,
+  #dashboardApp .recommendation-footer form,
+  #dashboardApp .plant-now-card .plant-footer > * {
+    width: 100%;
+    min-width: 0;
+    flex-basis: auto;
+  }
+
+  #dashboardApp .weather-info {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #dashboardApp .summary-card,
+  #dashboardApp .recommendation-card,
+  #dashboardApp .plant-advice-card,
+  #dashboardApp .tips-grid > div,
+  #dashboardApp .plant-now-card {
+    transition: none;
+  }
+}
+
+/* Recommendation card conflict fix and final layout polish. */
+#dashboardApp .weather-recommendations-grid .recommendation-card {
+  height: 100% !important;
+  overflow: hidden;
+  color-scheme: light;
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%) !important;
+}
+
+#dashboardApp .weather-recommendations-grid .recommendation-header {
+  min-height: 104px;
+  margin: 0;
+  padding: 1.35rem 5rem 1.1rem 1.35rem !important;
+  border-bottom: 1px solid rgba(15, 81, 50, 0.13);
+  border-radius: 18px 18px 0 0;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--cat-accent) 24%, transparent), transparent 45%),
+    linear-gradient(135deg, var(--cat-bg, #edf5ec) 0%, #fffdf7 78%) !important;
+}
+
+#dashboardApp .weather-recommendations-grid .recommendation-header > div:not(.recommendation-score) {
+  min-width: 0;
+}
+
+#dashboardApp .weather-recommendations-grid .recommendation-plant-name,
+#dashboardApp .plant-now-card .recommendation-plant-name {
+  margin: 0;
+  padding: 0 !important;
+  color: #123322 !important;
+  text-shadow: none !important;
+}
+
+#dashboardApp .weather-recommendations-grid .recommendation-reasons,
+#dashboardApp .weather-recommendations-grid .recommendation-warnings {
+  margin: 0;
+  padding: 1.1rem 1.35rem;
+  background: transparent !important;
+}
+
+#dashboardApp .weather-recommendations-grid .recommendation-warnings {
+  border-top: 1px solid rgba(217, 144, 35, 0.22);
+  background: #fff8e8 !important;
+}
+
+#dashboardApp .weather-recommendations-grid .recommendation-reasons-title {
+  color: #1f6b45 !important;
+  opacity: 1;
+}
+
+#dashboardApp .weather-recommendations-grid .recommendation-warnings-title {
+  color: #8a5200 !important;
+  opacity: 1;
+}
+
+#dashboardApp .weather-recommendations-grid .reason-item,
+#dashboardApp .weather-recommendations-grid .warning-item {
+  color: #405746 !important;
+  opacity: 1;
+}
+
+#dashboardApp .weather-recommendations-grid .recommendation-footer {
+  margin-top: auto;
+  padding: 1rem 1.35rem !important;
+  border-top: 1px solid rgba(15, 81, 50, 0.13) !important;
+  background: #f6f2e8 !important;
+}
+
+#dashboardApp .btn-recommendation {
+  min-height: 46px;
+  padding: 0.72rem 1rem;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: none;
+}
+
+#dashboardApp .btn-recommendation.primary {
+  border: 1px solid #1f6b45;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #2d7b52, #174c34) !important;
+  box-shadow: 0 5px 14px rgba(23, 76, 52, 0.2);
+}
+
+#dashboardApp .btn-recommendation.secondary {
+  border: 1px solid rgba(31, 107, 69, 0.32) !important;
+  color: #174c34 !important;
+  background: #edf7ef !important;
+}
+
+#dashboardApp .btn-recommendation.primary:hover {
+  background: linear-gradient(135deg, #378d61, #1f5c40) !important;
+}
+
+#dashboardApp .btn-recommendation.secondary:hover {
+  border-color: #52a675 !important;
+  background: #dff1e4 !important;
+}
+
+#dashboardApp .plant-now-grid {
+  align-items: stretch;
+}
+
+#dashboardApp .plant-now-card {
+  display: flex;
+  flex-direction: column;
+  height: 100% !important;
+  min-height: 0 !important;
+  color-scheme: light;
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%) !important;
+}
+
+#dashboardApp .plant-now-card .plant-header {
+  flex: 0 0 auto;
+  min-height: 112px;
+  margin: 0;
+  padding: 1.35rem !important;
+  color: #123322 !important;
+  border-bottom: 1px solid rgba(15, 81, 50, 0.13) !important;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--cat-accent) 24%, transparent), transparent 44%),
+    linear-gradient(135deg, var(--cat-bg, #edf5ec) 0%, #fffdf7 80%) !important;
+}
+
+#dashboardApp .plant-now-heading {
+  width: 100%;
+  min-width: 0;
+}
+
+#dashboardApp .plant-now-title-group {
+  min-width: 0;
+}
+
+#dashboardApp .plant-now-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1.3rem !important;
+  color: #405746;
+}
+
+#dashboardApp .plant-now-section {
+  margin: 0 !important;
+}
+
+#dashboardApp .plant-now-section > div:first-child {
+  color: #174c34 !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+}
+
+#dashboardApp .plant-now-section li,
+#dashboardApp .plant-now-section > div:last-child,
+#dashboardApp .plant-now-section > div:last-child > div {
+  color: #405746 !important;
+  font-size: 0.87rem !important;
+  line-height: 1.6 !important;
+}
+
+#dashboardApp .why-now-section ul,
+#dashboardApp .warning-panel ul {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#dashboardApp .why-now-section li,
+#dashboardApp .warning-panel li {
+  position: relative;
+  margin-bottom: 0.45rem !important;
+  padding-left: 1rem;
+}
+
+#dashboardApp .why-now-section li::before,
+#dashboardApp .warning-panel li::before {
+  content: '';
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #52a675;
+}
+
+#dashboardApp .planting-details-panel,
+#dashboardApp .conditions-panel,
+#dashboardApp .warning-panel {
+  padding: 0.9rem !important;
+  border: 1px solid rgba(15, 81, 50, 0.14) !important;
+  border-radius: 11px !important;
+}
+
+#dashboardApp .planting-details-panel {
+  background: #f6f2e8 !important;
+}
+
+#dashboardApp .conditions-panel {
+  background: #edf7ef !important;
+}
+
+#dashboardApp .warning-panel {
+  border-color: rgba(217, 144, 35, 0.34) !important;
+  border-left: 4px solid #d99023 !important;
+  background: #fff8e8 !important;
+}
+
+#dashboardApp .warning-panel > div:first-child {
+  color: #8a5200 !important;
+}
+
+#dashboardApp .warning-panel li::before {
+  background: #d99023;
+}
+
+#dashboardApp .plant-now-footer {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem !important;
+  margin-top: auto;
+  padding: 1rem 1.3rem !important;
+  border-top: 1px solid rgba(15, 81, 50, 0.13) !important;
+  background: #f6f2e8 !important;
+}
+
+#dashboardApp .plant-now-footer form,
+#dashboardApp .plant-now-footer .btn-recommendation {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  #dashboardApp .weather-recommendations-grid .recommendation-header {
+    min-height: 96px;
+    padding: 1.15rem 4.5rem 1rem 1.1rem !important;
+  }
+
+  #dashboardApp .plant-now-card .plant-header {
+    min-height: 100px;
+    padding: 1.15rem !important;
+  }
+
+  #dashboardApp .plant-now-content {
+    padding: 1.1rem !important;
+  }
+
+  #dashboardApp .plant-now-footer {
+    grid-template-columns: 1fr;
+    padding: 1rem 1.1rem !important;
+  }
+}
+
+/* About Us canvas and high-contrast section typography. */
+#dashboardApp .right-panel {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 12% 6%, rgba(232, 201, 111, 0.2), transparent 26%),
+    radial-gradient(circle at 88% 12%, rgba(82, 183, 136, 0.18), transparent 31%),
+    radial-gradient(circle at 45% 100%, rgba(45, 138, 93, 0.3), transparent 38%),
+    linear-gradient(150deg, #1f6b45 0%, #0f5132 34%, #0b3323 68%, #061f16 100%) !important;
+}
+
+#dashboardApp .right-panel::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2395d5b2' stroke-opacity='.42' stroke-width='1.2'%3E%3Cpath d='M32 103C19 72 29 43 63 26c15 33 4 63-31 77Z'/%3E%3Cpath d='M39 91c9-24 21-43 24-65'/%3E%3Cpath d='M85 112c-13-28-5-53 26-70 14 31 4 58-26 70Z'/%3E%3Cpath d='M91 101c8-23 16-39 20-59'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: 220px 220px;
+}
+
+#dashboardApp .right-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+#dashboardApp .section-header h2 {
+  color: #f0d77c !important;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+}
+
+#dashboardApp .section-description {
+  color: rgba(248, 244, 236, 0.92) !important;
+  font-size: clamp(0.94rem, 1.5vw, 1.04rem);
+  font-weight: 500;
+  line-height: 1.7;
+  text-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
+}
+
+#dashboardApp .section-header > span {
+  color: #ffffff !important;
+  border-color: rgba(248, 244, 236, 0.28);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.2);
+}
+
+#dashboardApp .section-block {
+  position: relative;
+}
+
+@media (max-width: 640px) {
+  #dashboardApp .right-panel::before {
+    opacity: 0.11;
+    background-size: 185px 185px;
+  }
+
+  #dashboardApp .section-header h2 {
+    font-size: clamp(1.45rem, 7vw, 1.9rem);
+  }
+
+  #dashboardApp .section-description {
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+}

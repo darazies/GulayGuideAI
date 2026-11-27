@@ -1,0 +1,45 @@
+/* Shared non-auth action availability states. */
+button, [role="button"], input[type="submit"], input[type="button"],
+.btn, .btn-primary, .btn-secondary, .btn-recommendation, .schedule-btn, .view-btn {
+    transition: opacity .2s ease, color .2s ease, background-color .2s ease,
+        border-color .2s ease, box-shadow .2s ease, transform .2s ease, filter .2s ease;
+}
+
+button:disabled, input[type="submit"]:disabled, input[type="button"]:disabled,
+[role="button"][aria-disabled="true"], .is-action-disabled {
+    color: #617363 !important;
+    background: linear-gradient(135deg, #dce7d8, #e9e4cf) !important;
+    border-color: rgba(149, 181, 144, .62) !important;
+    box-shadow: none !important;
+    opacity: .68 !important;
+    filter: saturate(.72) !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    transform: none !important;
+}
+
+button.is-loading, input[type="submit"].is-loading, input[type="button"].is-loading {
+    position: relative;
+    padding-right: 2.65rem !important;
+    cursor: wait !important;
+}
+
+button.is-loading::after, input[type="submit"].is-loading::after, input[type="button"].is-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    width: 14px;
+    height: 14px;
+    margin-top: -8px;
+    border: 2px solid rgba(23, 76, 52, .25);
+    border-top-color: #174c34;
+    border-radius: 50%;
+    animation: action-state-spin .7s linear infinite;
+}
+
+@keyframes action-state-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    button, [role="button"], input[type="submit"], input[type="button"] { transition: none !important; }
+}

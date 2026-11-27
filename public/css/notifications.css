@@ -1,0 +1,347 @@
+/* Notifications Page Styles */
+
+#notificationsApp .right-panel {
+    background: var(--cream);
+    padding: 40px 48px;
+}
+
+#notificationsApp .right-panel > main {
+    width: 100%;
+    max-width: 1400px;
+}
+
+#notificationsApp .page-header {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: auto;
+}
+
+#notificationsApp .page-header > div {
+    width: 100%;
+    text-align: center;
+}
+
+#notificationsApp .page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1a2e1f;
+    margin: 0 0 10px;
+}
+
+#notificationsApp .page-header p {
+    font-size: 16px;
+    color: #6b7f6e;
+    margin: 0;
+    line-height: 1.6;
+}
+
+#notificationsApp .notification-page {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+#notificationsApp .notification-filters {
+    width: 100%;
+    display: flex;
+    align-items: end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 0 0 1.5rem;
+}
+
+#notificationsApp .notification-filters label {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 190px;
+    color: rgba(248, 244, 232, 0.88);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+#notificationsApp .notification-filters select {
+    min-height: 44px;
+    border: 1px solid rgba(232, 201, 111, 0.42);
+    border-radius: 8px;
+    background: rgba(248, 244, 232, 0.94);
+    color: #0f5132;
+    font: 600 0.95rem 'DM Sans', sans-serif;
+    padding: 0 0.85rem;
+}
+
+#notificationsApp .notification-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+#notificationsApp .notification-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.32);
+    box-shadow: none;
+    margin-bottom: 24px;
+}
+
+#notificationsApp .notification-item.unread {
+    background: rgba(246, 255, 242, 0.75);
+}
+
+#notificationsApp .notification-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+}
+
+#notificationsApp .notification-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a2e1f;
+    margin: 0 0 8px;
+}
+
+#notificationsApp .notification-message {
+    font-size: 15px;
+    font-weight: 500;
+    color: #314f37;
+    margin: 0 0 8px;
+    line-height: 1.55;
+}
+
+#notificationsApp .notification-task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+#notificationsApp .notification-task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#notificationsApp .notification-task:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+#notificationsApp .notification-task.due {
+    background: rgba(255, 250, 216, 0.5);
+    border-color: #ffe5b4;
+}
+
+#notificationsApp .notification-task.due:hover {
+    background: rgba(255, 229, 180, 0.65);
+}
+
+#notificationsApp .notification-task.overdue {
+    background: rgba(255, 230, 232, 0.55);
+    border-color: #f5c2c3;
+}
+
+#notificationsApp .notification-task.overdue:hover {
+    background: rgba(245, 194, 195, 0.75);
+}
+
+#notificationsApp .notification-task .task-link {
+    width: 100%;
+    text-decoration: none;
+    color: #1a2e1f;
+    font-size: 15px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+#notificationsApp .notification-task .task-link span {
+    display: block;
+}
+
+#notificationsApp .notification-task .task-date {
+    font-size: 13px;
+    color: #5d6f54;
+    white-space: nowrap;
+}
+
+#notificationsApp .task-status {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5e46;
+    white-space: nowrap;
+}
+
+#notificationsApp .notification-content {
+    flex: 1;
+}
+
+#notificationsApp .notification-meta,
+#notificationsApp .notification-date {
+    font-size: 14px;
+    color: #6b7f6e;
+    margin: 0 0 10px;
+}
+
+#notificationsApp .notification-actions {
+    min-width: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+#notificationsApp .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+#notificationsApp .btn-primary {
+    background: linear-gradient(135deg, #4c8b50 0%, #2d6a4f 100%);
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(45, 106, 79, 0.25);
+}
+
+#notificationsApp .btn-primary:hover:not(:disabled) {
+    opacity: 0.94;
+    transform: translateY(-1px);
+}
+
+#notificationsApp .btn-secondary {
+    background: #324e2f;
+    color: #fff;
+}
+
+#notificationsApp .btn-secondary:hover {
+    background: #226036;
+}
+
+#notificationsApp .notification-page p {
+    font-size: 16px;
+    color: #4d5a4f;
+    line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+    #notificationsApp .notification-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #notificationsApp .notification-actions {
+        justify-content: flex-start;
+    }
+}
+
+/* About-style shared main page background and title header */
+#notificationsApp .right-panel {
+    background:
+        radial-gradient(circle at 12% 6%, rgba(232, 201, 111, .2), transparent 26%),
+        radial-gradient(circle at 88% 12%, rgba(82, 183, 136, .18), transparent 31%),
+        radial-gradient(circle at 45% 100%, rgba(45, 138, 93, .3), transparent 38%),
+        linear-gradient(150deg, #1f6b45 0%, #0f5132 34%, #0b3323 68%, #061f16 100%) !important;
+}
+
+/* Sidebar styling for notifications page */
+#notificationsApp .left-panel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 320px;
+    height: 100vh;
+    background: linear-gradient(160deg, var(--green-mid) 0%, var(--green-deep) 70%);
+    padding: 40px 24px;
+    overflow-y: auto;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    /* Hide scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#notificationsApp .left-panel::-webkit-scrollbar {
+    display: none;
+}
+
+#notificationsApp .left-panel.visible {
+    transform: translateX(0);
+}
+
+#notificationsApp .right-panel::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .12;
+    background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%2395d5b2' stroke-opacity='.42' stroke-width='1.2'%3E%3Cpath d='M32 103C19 72 29 43 63 26c15 33 4 63-31 77Z'/%3E%3Cpath d='M39 91c9-24 21-43 24-65'/%3E%3Cpath d='M85 112c-13-28-5-53 26-70 14 31 4 58-26 70Z'/%3E%3Cpath d='M91 101c8-23 16-39 20-59'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 220px 220px;
+}
+
+#notificationsApp .page-header {
+    border: 1px solid rgba(232, 201, 111, .34) !important;
+    border-radius: 24px !important;
+    padding: clamp(26px, 4vw, 42px) clamp(20px, 4vw, 48px) !important;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(232, 201, 111, .18), transparent 38%),
+        linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(6, 31, 22, .58)) !important;
+    box-shadow: 0 24px 58px rgba(0, 0, 0, .24) !important;
+}
+
+#notificationsApp .page-header h1 {
+    color: #e8c96f !important;
+    font-size: clamp(2rem, 4vw, 4rem) !important;
+    text-shadow: 0 14px 30px rgba(0,0,0,.26);
+}
+
+#notificationsApp .page-header p {
+    color: #f2df9a !important;
+    font-weight: 700 !important;
+}
+
+#notificationsApp .page-header {
+    width: min(100%, 980px) !important;
+    margin: 0 auto clamp(1.6rem, 3vw, 2.4rem) !important;
+    padding: clamp(1.45rem, 3vw, 2.25rem) 1rem clamp(1.15rem, 2.4vw, 1.85rem) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+#notificationsApp .page-header::before {
+    display: none !important;
+}
